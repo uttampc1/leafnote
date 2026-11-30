@@ -177,3 +177,7 @@ Permanent deletion retains only an ID/time entry in root `purged` markers and re
 ## Page ordering follow-up
 
 Every page header owns explicit Add/Move/Delete callbacks for its displayed index. Selection positions are device-local preferences and do not create note revisions. Ordinary first-page fields are promoted/repacked with content, ruling, height, language and recognition metadata when page order changes; note ID, title, notebook and favorites remain attached to the document. PDF page tree order and per-page annotation arrays are changed in one atomic state/PDF transaction. Structural changes clear index-based undo stacks. Page deletion preserves at least one page; earlier versions remain available through Git revisions/backups.
+
+## Floating navigation (v1.5.0)
+
+`navigation.js` runs after the existing feature/library/page modules. It relocates the original DOM controls, retaining their event handlers and IDs; storage and sync formats are unchanged. The Pages panel uses the public page insertion/order/deletion APIs and lazily builds read-only thumbnails only while visible. Structural changes invalidate detached icon actions. `navigation.css` owns the responsive floating palette, header Pages entry, and library-only Settings dialog. No pointer drawing engine replacement or latency improvement is claimed.

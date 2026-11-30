@@ -1,6 +1,6 @@
 {
   "name": "leafnote-local",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "private": true,
   "description": "Leafnote notebook — local Linux deployment and installable PWA",
   "engines": {

@@ -228,6 +228,7 @@ async function makeApp(
     "library-preview.js",
     "library.js",
     "document-pages.js",
+    "navigation.js",
   ]) {
     new vm.Script(fs.readFileSync(root + "/" + file, "utf8"), {
       filename: file,
@@ -432,9 +433,34 @@ async function main() {
     "minimal view starts with the library and optional controls tucked away",
   );
   check(
-    $(".topbar").contains($(".toolbar")) && !w.document.querySelector("aside"),
-    "writing tools share one top strip without a separate navigation column",
+    $(".writing-dock").contains($(".toolbar")) &&
+      $("#pagenavigator").hidden &&
+      $(".topbar").contains($("#showpages")),
+    "writing tools float above paper while Pages stays accessible in the header",
   );
+  $("#showpages").click();
+  check(
+    $("#navigatorpages .danger").disabled,
+    "page navigator protects the last remaining page",
+  );
+  $("#closepages").click();
+  $("#librarysettings").click();
+  check(
+    $("#settingsdialog").open &&
+      $("#settingsdialog").contains($("#settingsmodels")) &&
+      !$(".toolbar").contains($("#serversync")),
+    "library Settings exposes language models and keeps server setup away from writing tools",
+  );
+  $("#settingsmodels").click();
+  await until(
+    () => $("#modelsdialog").open,
+    "opening language models directly from Settings",
+  );
+  check(
+    !$("#settingsdialog").open,
+    "opening Language models closes Settings instead of stacking dialogs",
+  );
+  $("#closemodels").click();
   $("#mobile").click();
   check(
     !$(".app").classList.contains("library-hidden") &&
@@ -450,19 +476,19 @@ async function main() {
       $("#notemenu").contains($("#newboard")),
     "More provides PDF import, handwriting review, and a new brainstorming board",
   );
-  $("#toolsettings summary").click();
+  $('.modes [data-tool="pen"]').click();
   check(
-    $("#toolsettings").open &&
+    !$("#inkoptions").hidden &&
       !$("#notemenu").open &&
-      $("#toolsettings").contains($("#pressure")) &&
+      $("#inkoptions").contains($("#pressure")) &&
       $("#inkoptions").contains($("#textsize")) &&
       $("#inkoptions").contains($("#textspacing")),
-    "Type owns text formatting while Settings retains stylus options",
+    "tool popups retain text formatting and stylus input preferences",
   );
   w.document.body.dispatchEvent(
     new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
   );
-  check(!$("#toolsettings").open, "Escape closes writing settings");
+  check($("#inkoptions").hidden, "Escape closes the floating tool popup");
   $("#focusmode").click();
   check(
     $(".app").classList.contains("focus-mode") &&
@@ -1820,11 +1846,14 @@ async function main() {
   check(
     $(".library-top").contains($("#librarymore")) &&
       $("#librarymore summary").textContent === "Library actions" &&
-      $("#librarymore").contains($("#librarymaintenance")) &&
+      $("#settingsdialog").contains($("#maintenance")) &&
+      $(".library-top").contains($("#librarysettings")) &&
+      !$(".topbar").contains($("#serversync")) &&
       !$("#librarydashboard"),
-    "Dashboard is accessible through Library actions without a duplicate main button",
+    "Settings keeps Dashboard and server controls outside the writing view",
   );
-  $("#librarymaintenance").click();
+  $("#librarysettings").click();
+  $("#maintenance").click();
   await until(
     () => $("#dashboardcontent").textContent !== "Measuring…",
     "Dashboard storage measurement",
@@ -1885,9 +1914,72 @@ async function main() {
   );
   check(
     w.document.querySelectorAll(".document-page-preview").length === 2 &&
-      !!$(".insert-page-inline") &&
+      !$(".insert-page-inline") &&
       !!$("#words"),
     "all old/new pages are scrollable around the active page without losing the footer",
+  );
+  $("#showpages").click();
+  check(
+    !$("#pagenavigator").hidden &&
+      $("#showpages").getAttribute("aria-expanded") === "true" &&
+      $("#navigatorpages").querySelectorAll(".navigator-page").length === 3,
+    "Pages opens a numbered navigator beside the paper",
+  );
+  await $(".navigator-page[data-index='2'] .navigator-page-open").onclick();
+  check(
+    w.LeafnoteApp.pageIndex() === 2 &&
+      $("#navigatorpages [aria-current='page']").dataset.index === "2",
+    "page thumbnails activate the correct editable page",
+  );
+  const navUp = $(".navigator-page[data-index='2'] [data-page-action='up']");
+  await navUp.onclick();
+  check(
+    ev('LeafSearch.pages(note()).map(p=>p.paper).join(",")') ===
+      "lined,grid,plain",
+    "page navigator moves content together with its paper style",
+  );
+  const navDown = $(
+    ".navigator-page[data-index='1'] [data-page-action='down']",
+  );
+  await navDown.onclick();
+  check(
+    !$("#navigatorpages details") &&
+      $(".navigator-page[data-index='0'] [data-page-action='up']").disabled &&
+      $(".navigator-page[data-index='2'] [data-page-action='down']").disabled &&
+      [...$("#navigatorpages").querySelectorAll("[data-page-action]")].every(
+        (b) => b.getAttribute("aria-label") && b.querySelector("svg"),
+      ),
+    "page action icons are directly accessible, labeled, and protect movement boundaries",
+  );
+  await $(".navigator-page[data-index='0'] [data-page-action='add']").onclick();
+  check(
+    ev("LeafSearch.pages(note()).length") === 4 &&
+      w.LeafnoteApp.pageIndex() === 1,
+    "plus icon inserts after its own page even when another page was selected",
+  );
+  w.confirm = () => false;
+  await $(
+    ".navigator-page[data-index='1'] [data-page-action='delete']",
+  ).onclick();
+  check(
+    ev("LeafSearch.pages(note()).length") === 4,
+    "canceling the trash icon keeps the page",
+  );
+  w.confirm = () => true;
+  await $(
+    ".navigator-page[data-index='1'] [data-page-action='delete']",
+  ).onclick();
+  check(
+    ev('LeafSearch.pages(note()).map(p=>p.paper).join(",")') ===
+      "lined,plain,grid",
+    "confirming the trash icon removes only its target page",
+  );
+  await w.LeafnoteApp.goToPage(1);
+  $("#closepages").click();
+  check(
+    $("#pagenavigator").hidden &&
+      $("#showpages").getAttribute("aria-expanded") === "false",
+    "closing Pages returns space to the writing surface",
   );
   await w.LeafnoteApp.goToPage(2);
   ev('tool="pen"');
@@ -2025,16 +2117,18 @@ async function main() {
       $("#addpaperpage").textContent === "Add after page 3",
     "returning to a note keeps the selected page and the Add label follows it",
   );
+  $("#showpages").click();
   check(
-    [...w.document.querySelectorAll(".insert-page-inline")]
-      .map((el) => el.textContent)
-      .join("|") ===
-      "Add page after page 1|Add page after page 2|Add page after page 3",
-    "every displayed page has its own correctly numbered Add button",
+    !$(".insert-page-inline") &&
+      !$("#pagenavigator").contains($("#addpaperpage")) &&
+      [...w.document.querySelectorAll("[data-page-action='add']")]
+        .map((el) => el.getAttribute("aria-label"))
+        .join("|") ===
+        "Add page after page 1|Add page after page 2|Add page after page 3",
+    "numbered plus icons replace the repeated add-page buttons",
   );
-  await w.document
-    .querySelector('.insert-page-inline[data-after-page="0"]')
-    .onclick();
+  await $(".navigator-page[data-index='0'] [data-page-action='add']").onclick();
+  $("#closepages").click();
   check(
     w.LeafnoteApp.pageIndex() === 1 &&
       ev(

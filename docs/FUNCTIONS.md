@@ -1924,8 +1924,8 @@ Render this module’s controls from the current note and UI state.
 
 - Source: [`dist/document-pages.js:129`](../dist/document-pages.js#L129)
 - Parameters: `scroll = false`; async: false
-- Direct calls: `LeafPreview.render`, `LeafSearch.pages`, `Math.max`, `String`, `app.pageIndex`, `article.append`, `button`, `controls`, `document.createElement`, `frame.append`, `nodes.push`, `note`, `observer?.disconnect`, `pdfFrame`, `sheet.getBoundingClientRect`, `workspace.replaceChildren`
-- Assigned/updated targets: `add.className`, `add.dataset.afterPage`, `article.className`, `article.dataset.page`, `article.style.maxWidth`, `article.style.width`, `frame.className`, `frame.onpointerdown`, `frame.style.aspectRatio`, `header.style.width`, `i`, `workspace.scrollTop`
+- Direct calls: `LeafPreview.render`, `LeafSearch.pages`, `Math.max`, `String`, `app.pageIndex`, `article.append`, `controls`, `document.createElement`, `frame.append`, `nodes.push`, `note`, `observer?.disconnect`, `pdfFrame`, `sheet.getBoundingClientRect`, `workspace.replaceChildren`
+- Assigned/updated targets: `article.className`, `article.dataset.page`, `article.style.maxWidth`, `article.style.width`, `frame.className`, `frame.onpointerdown`, `frame.style.aspectRatio`, `header.style.width`, `i`, `workspace.scrollTop`
 - Return expressions: `undefined`
 
 ### activate — line 158
@@ -1948,31 +1948,21 @@ Handle the callback assigned to frame.onpointerdown.
 - Assigned/updated targets: (none)
 - Return expressions: `undefined`
 
-### <anonymous callback> — line 187
-
-Provide the callback passed to button.
-
-- Source: [`dist/document-pages.js:187`](../dist/document-pages.js#L187)
-- Parameters: `(none)`; async: false
-- Direct calls: `app.addPageAfter`, `note`
-- Assigned/updated targets: (none)
-- Return expressions: `app.addPageAfter(i)`
-
-### <anonymous callback> — line 202
+### <anonymous callback> — line 194
 
 Handle the "leafnote-page-changed" event registered by document.addEventListener.
 
-- Source: [`dist/document-pages.js:202`](../dist/document-pages.js#L202)
+- Source: [`dist/document-pages.js:194`](../dist/document-pages.js#L194)
 - Parameters: `(none)`; async: false
 - Direct calls: `render`
 - Assigned/updated targets: (none)
 - Return expressions: (none)
 
-### busy — line 206
+### busy — line 198
 
 Implement the busy callback in this object.
 
-- Source: [`dist/document-pages.js:206`](../dist/document-pages.js#L206)
+- Source: [`dist/document-pages.js:198`](../dist/document-pages.js#L198)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
@@ -6008,6 +5998,320 @@ Close the model database connection.
 - Assigned/updated targets: `opened`
 - Return expressions: (none)
 
+## dist/navigation.js
+
+First-party development or verification code.
+
+### <anonymous callback> — line 2
+
+Initialize dist/navigation.js inside an isolated scope.
+
+- Source: [`dist/navigation.js:2`](../dist/navigation.js#L2)
+- Parameters: `(none)`; async: false
+- Direct calls: `document.addEventListener`, `setup`
+- Assigned/updated targets: (none)
+- Return expressions: (none)
+
+### setup — line 5
+
+Attach this module’s event handlers after the application state is ready.
+
+- Source: [`dist/navigation.js:5`](../dist/navigation.js#L5)
+- Parameters: `(none)`; async: false
+- Direct calls: `$`, `$("#inkoptions").append`, `$("#librarymaintenance").remove`, `$("#mobile").setAttribute`, `$(".library-top").insertBefore`, `app.classList.add`, `button`, `dock.append`, `document.addEventListener`, `document.body.append`, `document.createElement`, `heading.append`, `modes.insertBefore`, `modes.prepend`, `modes.querySelector`, `navigation.append`, `new MutationObserver(() => { if (!$("#recognitionreview").hidden && !panel.hidden) setPages(false); `, `pageTools.append`, `pagesButton.setAttribute`, `panel.append`, `panel.setAttribute`, `preferences.classList.add`, `renderPages`, `resize`, `row.append`, `settings.addEventListener`, `settings.append`, `settings.setAttribute`, `settingsBody.append`, `settingsButton.setAttribute`, `settingsHead.append`, `top.after`, `top.insertBefore`, `zoom.classList.add`
+- Assigned/updated targets: `$("#mobile").textContent`, `dock.className`, `heading.className`, `help.textContent`, `items.id`, `label.textContent`, `navigation.className`, `pageTools.className`, `panel.hidden`, `panel.id`, `paperSettings.hidden`, `settings.id`, `settingsBody.className`, `settingsHead.className`, `settingsTitle.id`, `settingsTitle.textContent`
+- Return expressions: (none)
+
+### button — line 17
+
+Create a labeled control with a safely assigned text value.
+
+- Source: [`dist/navigation.js:17`](../dist/navigation.js#L17)
+- Parameters: `id, label, action`; async: false
+- Direct calls: `document.createElement`
+- Assigned/updated targets: `el.id`, `el.onclick`, `el.textContent`, `el.type`
+- Return expressions: `el`
+
+### resize — line 26
+
+Schedule an editor resize without cancelling active ink samples.
+
+- Source: [`dist/navigation.js:26`](../dist/navigation.js#L26)
+- Parameters: `(none)`; async: false
+- Direct calls: `cancelAnimationFrame`, `requestAnimationFrame`
+- Assigned/updated targets: `resizeFrame`
+- Return expressions: (none)
+
+### <anonymous callback> — line 28
+
+Provide the callback passed to requestAnimationFrame.
+
+- Source: [`dist/navigation.js:28`](../dist/navigation.js#L28)
+- Parameters: `(none)`; async: false
+- Direct calls: `api.resize`
+- Assigned/updated targets: (none)
+- Return expressions: `api.resize()`
+
+### finish — line 31
+
+Finish active note and board edits before a deliberate layout change.
+
+- Source: [`dist/navigation.js:31`](../dist/navigation.js#L31)
+- Parameters: `(none)`; async: false
+- Direct calls: `api.finish`, `window.LeafBoard?.finish`
+- Assigned/updated targets: (none)
+- Return expressions: (none)
+
+### <anonymous callback> — line 53
+
+Provide the callback passed to button.
+
+- Source: [`dist/navigation.js:53`](../dist/navigation.js#L53)
+- Parameters: `(none)`; async: false
+- Direct calls: `setPages`
+- Assigned/updated targets: (none)
+- Return expressions: `setPages(panel.hidden)`
+
+### <anonymous callback> — line 69
+
+Provide the callback passed to button.
+
+- Source: [`dist/navigation.js:69`](../dist/navigation.js#L69)
+- Parameters: `(none)`; async: false
+- Direct calls: `pagesButton.focus`, `setPages`
+- Assigned/updated targets: (none)
+- Return expressions: (none)
+
+### setPages — line 93
+
+Reveal page navigation; close review so small screens have one supporting panel.
+
+- Source: [`dist/navigation.js:93`](../dist/navigation.js#L93)
+- Parameters: `open`; async: false
+- Direct calls: `$`, `$("#cancelreview").click`, `String`, `finish`, `observer?.disconnect`, `pagesButton.setAttribute`, `renderPages`, `resize`, `row.classList.toggle`
+- Assigned/updated targets: `panel.hidden`
+- Return expressions: (none)
+
+### preview — line 104
+
+Render a visible thumbnail only when it enters the page navigator.
+
+- Source: [`dist/navigation.js:104`](../dist/navigation.js#L104)
+- Parameters: `frame, note, index, ticket`; async: false
+- Direct calls: `LeafPreview.render`, `frame.append`, `window.LeafLibrary.previewPDF`
+- Assigned/updated targets: (none)
+- Return expressions: `undefined`
+
+### renderPages — line 115
+
+Refresh page thumbnails and explicit page actions using current immutable page positions.
+
+- Source: [`dist/navigation.js:115`](../dist/navigation.js#L115)
+- Parameters: `(none)`; async: false
+- Direct calls: `LeafSearch.pages`, `Number`, `api.pageIndex`, `data.notes.find`, `document.createDocumentFragment`, `items.querySelectorAll`, `items.replaceChildren`, `observer.observe`, `observer?.disconnect`, `pages.forEach`, `pagesButton.setAttribute`, `preview`, `row.classList.remove`
+- Assigned/updated targets: `generation`, `items.scrollTop`, `observer`, `pagesButton.hidden`, `panel.hidden`, `signature`
+- Return expressions: `undefined`
+
+### <anonymous callback> — line 117
+
+Provide the callback passed to data.notes.find.
+
+- Source: [`dist/navigation.js:117`](../dist/navigation.js#L117)
+- Parameters: `n`; async: false
+- Direct calls: (none)
+- Assigned/updated targets: (none)
+- Return expressions: `n.id === current`
+
+### <anonymous callback> — line 133
+
+Evaluate an inline callback in dist/navigation.js; its direct operations are listed below.
+
+- Source: [`dist/navigation.js:133`](../dist/navigation.js#L133)
+- Parameters: `entries`; async: false
+- Direct calls: `Number`, `observer.unobserve`, `preview`
+- Assigned/updated targets: (none)
+- Return expressions: (none)
+
+### <anonymous callback> — line 148
+
+Provide the callback passed to pages.forEach.
+
+- Source: [`dist/navigation.js:148`](../dist/navigation.js#L148)
+- Parameters: `page, index`; async: false
+- Direct calls: `String`, `actionButton`, `actions.append`, `actions.setAttribute`, `button`, `document.createElement`, `fragment.append`, `frame.setAttribute`, `open.append`, `open.setAttribute`, `tile.append`, `tile.setAttribute`
+- Assigned/updated targets: `actions.className`, `down.disabled`, `frame.className`, `frame.dataset.index`, `number.textContent`, `open.className`, `remove.className`, `remove.disabled`, `tile.className`, `tile.dataset.index`, `up.disabled`
+- Return expressions: (none)
+
+### <anonymous callback> — line 150
+
+Provide the callback passed to button.
+
+- Source: [`dist/navigation.js:150`](../dist/navigation.js#L150)
+- Parameters: `(none)`; async: true
+- Direct calls: `api.goToPage`, `finish`
+- Assigned/updated targets: (none)
+- Return expressions: `undefined`
+
+### run — line 172
+
+Ignore detached controls after another operation replaced the note or order.
+
+- Source: [`dist/navigation.js:172`](../dist/navigation.js#L172)
+- Parameters: `action`; async: false
+- Direct calls: `action`
+- Assigned/updated targets: (none)
+- Return expressions: `action()`
+
+### actionButton — line 176
+
+Give each compact action a visible icon and a page-specific accessible label.
+
+- Source: [`dist/navigation.js:176`](../dist/navigation.js#L176)
+- Parameters: `kind, label, path, action`; async: false
+- Direct calls: `Object.entries`, `button`, `control.append`, `control.setAttribute`, `document.createElementNS`, `mark.setAttribute`, `svg.append`, `svg.setAttribute`
+- Assigned/updated targets: `control.dataset.pageAction`, `control.title`
+- Return expressions: `control`
+
+### <anonymous callback> — line 177
+
+Provide the callback passed to button.
+
+- Source: [`dist/navigation.js:177`](../dist/navigation.js#L177)
+- Parameters: `(none)`; async: false
+- Direct calls: `run`
+- Assigned/updated targets: (none)
+- Return expressions: `run(action)`
+
+### <anonymous callback> — line 207
+
+Provide the callback passed to actionButton.
+
+- Source: [`dist/navigation.js:207`](../dist/navigation.js#L207)
+- Parameters: `(none)`; async: false
+- Direct calls: `api.addPageAfter`
+- Assigned/updated targets: (none)
+- Return expressions: `api.addPageAfter(index)`
+
+### <anonymous callback> — line 213
+
+Provide the callback passed to actionButton.
+
+- Source: [`dist/navigation.js:213`](../dist/navigation.js#L213)
+- Parameters: `(none)`; async: false
+- Direct calls: `api.movePage`
+- Assigned/updated targets: (none)
+- Return expressions: `api.movePage(index, index - 1)`
+
+### <anonymous callback> — line 220
+
+Provide the callback passed to actionButton.
+
+- Source: [`dist/navigation.js:220`](../dist/navigation.js#L220)
+- Parameters: `(none)`; async: false
+- Direct calls: `api.movePage`
+- Assigned/updated targets: (none)
+- Return expressions: `api.movePage(index, index + 1)`
+
+### <anonymous callback> — line 227
+
+Provide the callback passed to actionButton.
+
+- Source: [`dist/navigation.js:227`](../dist/navigation.js#L227)
+- Parameters: `(none)`; async: false
+- Direct calls: `api.deletePage`
+- Assigned/updated targets: (none)
+- Return expressions: `api.deletePage(index)`
+
+### <anonymous callback> — line 253
+
+Provide the callback passed to button.
+
+- Source: [`dist/navigation.js:253`](../dist/navigation.js#L253)
+- Parameters: `(none)`; async: false
+- Direct calls: `$`, `finish`, `settings.showModal`
+- Assigned/updated targets: `$("#librarymore").open`
+- Return expressions: (none)
+
+### <anonymous callback> — line 263
+
+Provide the callback passed to button.
+
+- Source: [`dist/navigation.js:263`](../dist/navigation.js#L263)
+- Parameters: `(none)`; async: false
+- Direct calls: `settings.close`
+- Assigned/updated targets: (none)
+- Return expressions: `settings.close()`
+
+### <anonymous callback> — line 267
+
+Provide the callback passed to button.
+
+- Source: [`dist/navigation.js:267`](../dist/navigation.js#L267)
+- Parameters: `(none)`; async: false
+- Direct calls: `settings.close`, `window.LeafLanguageModels.open`
+- Assigned/updated targets: (none)
+- Return expressions: (none)
+
+### <anonymous callback> — line 290
+
+Handle the "click" event registered by settings.addEventListener.
+
+- Source: [`dist/navigation.js:290`](../dist/navigation.js#L290)
+- Parameters: `event`; async: false
+- Direct calls: `event.target.closest`, `settings.close`
+- Assigned/updated targets: (none)
+- Return expressions: (none)
+
+### <anonymous callback> — line 300
+
+Handle the "close" event registered by settings.addEventListener.
+
+- Source: [`dist/navigation.js:300`](../dist/navigation.js#L300)
+- Parameters: `(none)`; async: false
+- Direct calls: `settingsButton.focus`
+- Assigned/updated targets: (none)
+- Return expressions: `settingsButton.focus()`
+
+### <anonymous callback> — line 301
+
+Handle the "keydown" event registered by document.addEventListener.
+
+- Source: [`dist/navigation.js:301`](../dist/navigation.js#L301)
+- Parameters: `event`; async: false
+- Direct calls: `document.querySelector`, `pagesButton.focus`, `setPages`
+- Assigned/updated targets: (none)
+- Return expressions: (none)
+
+### <anonymous callback> — line 312
+
+Handle the "leafnote-local-saved" event registered by document.addEventListener.
+
+- Source: [`dist/navigation.js:312`](../dist/navigation.js#L312)
+- Parameters: `(none)`; async: false
+- Direct calls: `LeafSearch.pages`, `api.pageIndex`, `data.notes.find`, `renderPages`
+- Assigned/updated targets: (none)
+- Return expressions: (none)
+
+### <anonymous callback> — line 313
+
+Provide the callback passed to data.notes.find.
+
+- Source: [`dist/navigation.js:313`](../dist/navigation.js#L313)
+- Parameters: `n`; async: false
+- Direct calls: (none)
+- Assigned/updated targets: (none)
+- Return expressions: `n.id === current`
+
+### <anonymous callback> — line 321
+
+Evaluate an inline callback in dist/navigation.js; its direct operations are listed below.
+
+- Source: [`dist/navigation.js:321`](../dist/navigation.js#L321)
+- Parameters: `(none)`; async: false
+- Direct calls: `$`, `setPages`
+- Assigned/updated targets: (none)
+- Return expressions: (none)
+
 ## dist/paper-engine.js
 
 First-party development or verification code.
@@ -9754,741 +10058,781 @@ Provide the callback passed to modelModule.link.
 - Assigned/updated targets: (none)
 - Return expressions: (none)
 
-### importModuleDynamically — line 235
+### importModuleDynamically — line 236
 
 Implement the importModuleDynamically callback in this object.
 
-- Source: [`test/app.integration.cjs:235`](../test/app.integration.cjs#L235)
+- Source: [`test/app.integration.cjs:236`](../test/app.integration.cjs#L236)
 - Parameters: `specifier`; async: true
 - Direct calls: `specifier.includes`
 - Assigned/updated targets: (none)
 - Return expressions: `specifier.includes("model-storage") ? modelModule : mockModule`
 
-### <anonymous callback> — line 241
+### <anonymous callback> — line 242
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:241`](../test/app.integration.cjs#L241)
+- Source: [`test/app.integration.cjs:242`](../test/app.integration.cjs#L242)
 - Parameters: `(none)`; async: false
 - Direct calls: `w.document .querySelector`, `w.document .querySelector("#loading") ?.textContent.includes`
 - Assigned/updated targets: (none)
 - Return expressions: `w.document .querySelector("#loading") ?.textContent.includes("already open")`
 
-### <anonymous callback> — line 247
+### <anonymous callback> — line 248
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:247`](../test/app.integration.cjs#L247)
+- Source: [`test/app.integration.cjs:248`](../test/app.integration.cjs#L248)
 - Parameters: `(none)`; async: false
 - Direct calls: `w.document.querySelector`
 - Assigned/updated targets: (none)
 - Return expressions: `!w.document.querySelector("#loading")`
 
-### evaluate — line 249
+### evaluate — line 250
 
 Evaluate an inline callback in test/app.integration.cjs; its direct operations are listed below.
 
-- Source: [`test/app.integration.cjs:249`](../test/app.integration.cjs#L249)
+- Source: [`test/app.integration.cjs:250`](../test/app.integration.cjs#L250)
 - Parameters: `code`; async: false
 - Direct calls: `vm.runInContext`
 - Assigned/updated targets: (none)
 - Return expressions: `vm.runInContext(code, ctx)`
 
-### event — line 253
+### event — line 254
 
 Create a synthetic pointer sample for pressure/input integration tests.
 
-- Source: [`test/app.integration.cjs:253`](../test/app.integration.cjs#L253)
+- Source: [`test/app.integration.cjs:254`](../test/app.integration.cjs#L254)
 - Parameters: `w, id, x, y, type = "pen", extra = {}`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `{ pointerId: id, clientX: x, clientY: y, pointerType: type, pressure: 0.5, button: 0, buttons: 1, /** Implement the preventDefault callback in this object. */ preventDefault() {}, `
 
-### preventDefault — line 263
+### preventDefault — line 264
 
 Implement the preventDefault callback in this object.
 
-- Source: [`test/app.integration.cjs:263`](../test/app.integration.cjs#L263)
+- Source: [`test/app.integration.cjs:264`](../test/app.integration.cjs#L264)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: (none)
 
-### main — line 268
+### main — line 269
 
 Run the full existing notebook, PDF, board, search, formatting, and pencil regression suite.
 
-- Source: [`test/app.integration.cjs:268`](../test/app.integration.cjs#L268)
+- Source: [`test/app.integration.cjs:269`](../test/app.integration.cjs#L269)
 - Parameters: `(none)`; async: true
-- Direct calls: `$`, `$("#addpaperpage").onclick`, `$("#backup").onclick`, `$("#backupfile").onchange`, `$("#boardin").click`, `$("#cancelreview").click`, `$("#clearsearch").click`, `$("#closemaintenance").click`, `$("#closemodels").click`, `$("#color").dispatchEvent`, `$("#continuewriting").click`, `$("#delete").onclick`, `$("#deleteidea").click`, `$("#discardreview").click`, `$("#export").onclick`, `$("#extendboard").click`, `$("#favorite").click`, `$("#focusmode").click`, `$("#focusmode").getAttribute`, `$("#indexnotes").onclick`, `$("#indexstatus").textContent.includes`, `$("#inkoptions").contains`, `$("#inktranscript").dispatchEvent`, `$("#inputmode").onchange`, `$("#languagemodels").onclick`, `$("#librarymaintenance").click`, `$("#librarymore").contains`, `$("#maintenance").click`, `$("#maintenancelist button").onclick`, `$("#maintenancelist").textContent.includes`, `$("#mobile").click`, `$("#mobile").getAttribute`, `$("#modal").close`, `$("#modelcards").querySelectorAll`, `$("#modelcards").textContent.includes`, `$("#modelstatus").textContent.includes`, `$("#newboard").click`, `$("#nextpage").onclick`, `$("#notemenu summary").click`, `$("#notemenu").contains`, `$("#pagepaper").onchange`, `$("#pdffile").onchange`, `$("#pencilgrade").dispatchEvent`, `$("#prevpage").onclick`, `$("#recognitionlanguage").onchange`, `$("#redo").click`, `$("#retryrecognition").onclick`, `$("#reviewhandwriting").click`, `$("#reviewinksearch").click`, `$("#reviewstatus").textContent.includes`, `$("#savetranscript").click`, `$("#savetranscript").onclick`, `$("#search").oninput`, `$("#searchallcontent").click`, `$("#searchkind").onchange`, `$("#searchscope").textContent.includes`, `$("#sheet").querySelector`, `$("#showtrash").click`, `$("#syncdialog").removeAttribute`, `$("#syncdialog").setAttribute`, `$("#textcolor").dispatchEvent`, `$("#textsize").dispatchEvent`, `$("#textspacing").dispatchEvent`, `$("#title").focus`, `$("#toast").textContent.includes`, `$("#toolsettings summary").click`, `$("#toolsettings").contains`, `$("#undo").click`, `$("#viewgrid").click`, `$("#viewgrid").getAttribute`, `$("#viewlist").click`, `$("#viewlist").getAttribute`, `$("#width").dispatchEvent`, `$("#writingkind").dispatchEvent`, `$("#zoomfit").click`, `$("#zoomin").click`, `$(".app").classList.contains`, `$(".app").classList.remove`, `$(".canvas-row").contains`, `$(".library-top").contains`, `$(".topbar").contains`, `$('#modelcards [data-install-model="mr"]').click`, `$('#modelcards [data-remove-model="mr"]').click`, `$('#modelcards [data-use-model="mr"]').click`, `$('#notes [data-result-id="' + plainId + '"]').click`, `$('[data-filter="all"]').click`, `$('[data-filter="star"]').click`, `$('[data-tool="highlighter"]').click`, `$('[data-tool="idea"]').click`, `$('[data-tool="link"]').click`, `$('[data-tool="pen"]').click`, `$('[data-tool="select"]').click`, `$('[data-tool="text"]').click`, `(await w.LeafnoteApp.file(mixedPdfId)).arrayBuffer`, `(await w.LeafnoteApp.file(pdfOrderId)).arrayBuffer`, `(await w.LeafnoteApp.file(retainedId)).text`, `(await w.LeafnoteApp.file(retainedSource.id)).text`, `Buffer.from`, `Ink.hits`, `Ink.imagePlacement`, `Ink.widthAt`, `JSON.parse`, `JSON.stringify`, `Number`, `Object.defineProperty`, `Object.keys`, `PDFLib.PDFDocument.create`, `PDFLib.PDFDocument.load`, `PDFLib.degrees`, `PDFLib.rgb`, `Search.lines`, `Search.norm`, `Search.search`, `Search.signature`, `[ ...w.document.querySelectorAll(".document-page-preview"), ] .find`, `[ ...w.document.querySelectorAll(".document-page-preview"), ] .find((el) => el.dataset.page === "2")`, `["H", "HB", "1B", "2B"].entries`, `[...actionHeader.querySelectorAll("button")] .find`, `[...actionHeader.querySelectorAll("button")] .find((el) => el.textContent === "Move to position") .o`, `[...actionHeader.querySelectorAll("button")] .find((el) => el.textContent === "Move up") .onclick`, `[...orderExport.window.document.querySelectorAll("section")] .map`, `[...orderExport.window.document.querySelectorAll("section")] .map((section) => section.textContent) `, `[...w.document.querySelectorAll("#notes .note")].find`, `[...w.document.querySelectorAll(".document-page-preview")] .find`, `[...w.document.querySelectorAll(".document-page-preview")] .find((el) => el.dataset.page === "0") .q`, `[...w.document.querySelectorAll(".insert-page-inline")] .map`, `[...w.document.querySelectorAll(".insert-page-inline")] .map((el) => el.textContent) .join`, `[...w.document.querySelectorAll(".maintenance-row")].find`, `[...w.document.querySelectorAll(".page-actions-panel button")].find`, `actionHeader.querySelector`, `actionHeader.querySelectorAll`, `again.dom.window.close`, `again.evaluate`, `again.w.LeafnoteApp.file`, `again.w.LeafnoteApp.open`, `again.w.LeafnoteApp.pageIndex`, `again.w.document .querySelector`, `again.w.document .querySelector("#viewlist") .getAttribute`, `again.w.document .querySelector(".app") .classList.contains`, `again.w.document.querySelector`, `app.dom.window.close`, `app.lib.getDocument`, `backup.notes.find`, `blocked.dom.window.close`, `blocked.w.document .querySelector`, `blocked.w.document .querySelector("#loading") .textContent.includes`, `boardCard?.querySelector`, `c.cloneNode`, `c.ondblclick`, `c.onpointercancel`, `c.onpointerdown`, `c.onpointermove`, `c.onpointerup`, `c.querySelector`, `c.querySelector("[data-board]").textContent.includes`, `c.querySelector("text").getAttribute`, `c.querySelectorAll`, `cardContext.drawImage`, `cardContext.getImageData`, `cardSurface.getContext`, `check`, `chosen.click`, `console.log`, `context.getImageData`, `db.close`, `doc.addPage`, `doc.save`, `ev`, `event`, `exportedDoc.getPage`, `exportedDoc.loadingTask.destroy`, `field.onblur`, `field.oninput`, `field.onkeydown`, `field.setSelectionRange`, `field.value.includes`, `formattedSpans[0].getAttribute`, `formattedSpans[1].getAttribute`, `granted.dom.window.close`, `granted.evaluate`, `granted.w.LeafnoteApp.sync.supported`, `incoming.notes.find`, `incoming.notes.push`, `insertedPDF.getPageCount`, `latestSync.data.notes.map`, `makeApp`, `mixedExport.window.close`, `mixedExport.window.document.body.textContent.includes`, `mixedExport.window.document.querySelectorAll`, `mixedMatch.some`, `mixedPDFExport.getPageCount`, `native.createCanvas`, `native.loadImage`, `new w.XMLSerializer().serializeToString`, `nodeField.onblur`, `nodeField.oninput`, `oldPageButton.click`, `orderExport.window.close`, `orderExport.window.document.querySelectorAll`, `orderedPDFExport .getPages`, `orderedPDFExport .getPages() .map`, `orderedPDFExport .getPages() .map((p) => p.getRotation().angle) .join`, `output.getPages`, `p.drawRectangle`, `p.drawText`, `p.getViewport`, `p.render`, `p.setCropBox`, `p.setRotation`, `pdfCard?.querySelector`, `pdfOrderSource.pdf.pages.forEach`, `penButton.click`, `penButton.getAttribute`, `pencilSamples.every`, `pencilSamples.push`, `plainExport.window.close`, `plainExport.window.document.querySelector`, `plainExport.window.document.querySelectorAll`, `point`, `purgeRow.querySelector`, `purgeRow.querySelector(".danger").onclick`, `rawOrder .getPages`, `rawOrder .getPages() .map`, `rawOrder .getPages() .map((p) => p.getRotation().angle) .join`, `retainedBytes.text`, `saved.notes.find`, `scrollFrame.onpointerdown`, `splitCard.click`, `structuredClone`, `surface.getContext`, `syncEvents.some`, `transcript.dispatchEvent`, `transcript.setRangeText`, `transcript.setSelectionRange`, `transcript.value.indexOf`, `typeButton.click`, `typeButton.dispatchEvent`, `typeButton.focus`, `until`, `visibilitySVG.setAttribute`, `w.LeafBoard.finish`, `w.LeafLibrary.close`, `w.LeafLibrary.open`, `w.LeafnoteApp.deletePage`, `w.LeafnoteApp.file`, `w.LeafnoteApp.finish`, `w.LeafnoteApp.goToPage`, `w.LeafnoteApp.maintenance.restoreRevision`, `w.LeafnoteApp.maintenance.trashNote`, `w.LeafnoteApp.maintenance.usage`, `w.LeafnoteApp.movePage`, `w.LeafnoteApp.open`, `w.LeafnoteApp.page`, `w.LeafnoteApp.page().texts.some`, `w.LeafnoteApp.pageIndex`, `w.LeafnoteApp.sync.apply`, `w.LeafnoteApp.sync.busy`, `w.LeafnoteApp.sync.read`, `w.dispatchEvent`, `w.document .querySelector`, `w.document .querySelector('.insert-page-inline[data-after-page="0"]') .onclick`, `w.document.activeElement?.blur`, `w.document.addEventListener`, `w.document.body.dispatchEvent`, `w.document.dispatchEvent`, `w.document.querySelector`, `w.document.querySelectorAll`, `w.localStorage.getItem`
+- Direct calls: `$`, `$( ".navigator-page[data-index='1'] [data-page-action='delete']", ).onclick`, `$("#addpaperpage").onclick`, `$("#backup").onclick`, `$("#backupfile").onchange`, `$("#boardin").click`, `$("#cancelreview").click`, `$("#clearsearch").click`, `$("#closemaintenance").click`, `$("#closemodels").click`, `$("#closepages").click`, `$("#color").dispatchEvent`, `$("#continuewriting").click`, `$("#delete").onclick`, `$("#deleteidea").click`, `$("#discardreview").click`, `$("#export").onclick`, `$("#extendboard").click`, `$("#favorite").click`, `$("#focusmode").click`, `$("#focusmode").getAttribute`, `$("#indexnotes").onclick`, `$("#indexstatus").textContent.includes`, `$("#inkoptions").contains`, `$("#inktranscript").dispatchEvent`, `$("#inputmode").onchange`, `$("#languagemodels").onclick`, `$("#librarysettings").click`, `$("#maintenance").click`, `$("#maintenancelist button").onclick`, `$("#maintenancelist").textContent.includes`, `$("#mobile").click`, `$("#mobile").getAttribute`, `$("#modal").close`, `$("#modelcards").querySelectorAll`, `$("#modelcards").textContent.includes`, `$("#modelstatus").textContent.includes`, `$("#navigatorpages").querySelectorAll`, `$("#newboard").click`, `$("#nextpage").onclick`, `$("#notemenu summary").click`, `$("#notemenu").contains`, `$("#pagenavigator").contains`, `$("#pagepaper").onchange`, `$("#pdffile").onchange`, `$("#pencilgrade").dispatchEvent`, `$("#prevpage").onclick`, `$("#recognitionlanguage").onchange`, `$("#redo").click`, `$("#retryrecognition").onclick`, `$("#reviewhandwriting").click`, `$("#reviewinksearch").click`, `$("#reviewstatus").textContent.includes`, `$("#savetranscript").click`, `$("#savetranscript").onclick`, `$("#search").oninput`, `$("#searchallcontent").click`, `$("#searchkind").onchange`, `$("#searchscope").textContent.includes`, `$("#settingsdialog").contains`, `$("#settingsmodels").click`, `$("#sheet").querySelector`, `$("#showpages").click`, `$("#showpages").getAttribute`, `$("#showtrash").click`, `$("#syncdialog").removeAttribute`, `$("#syncdialog").setAttribute`, `$("#textcolor").dispatchEvent`, `$("#textsize").dispatchEvent`, `$("#textspacing").dispatchEvent`, `$("#title").focus`, `$("#toast").textContent.includes`, `$("#undo").click`, `$("#viewgrid").click`, `$("#viewgrid").getAttribute`, `$("#viewlist").click`, `$("#viewlist").getAttribute`, `$("#width").dispatchEvent`, `$("#writingkind").dispatchEvent`, `$("#zoomfit").click`, `$("#zoomin").click`, `$(".app").classList.contains`, `$(".app").classList.remove`, `$(".canvas-row").contains`, `$(".library-top").contains`, `$(".navigator-page[data-index='0'] [data-page-action='add']").onclick`, `$(".navigator-page[data-index='2'] .navigator-page-open").onclick`, `$(".toolbar").contains`, `$(".topbar").contains`, `$(".writing-dock").contains`, `$('#modelcards [data-install-model="mr"]').click`, `$('#modelcards [data-remove-model="mr"]').click`, `$('#modelcards [data-use-model="mr"]').click`, `$('#notes [data-result-id="' + plainId + '"]').click`, `$('.modes [data-tool="pen"]').click`, `$('[data-filter="all"]').click`, `$('[data-filter="star"]').click`, `$('[data-tool="highlighter"]').click`, `$('[data-tool="idea"]').click`, `$('[data-tool="link"]').click`, `$('[data-tool="pen"]').click`, `$('[data-tool="select"]').click`, `$('[data-tool="text"]').click`, `(await w.LeafnoteApp.file(mixedPdfId)).arrayBuffer`, `(await w.LeafnoteApp.file(pdfOrderId)).arrayBuffer`, `(await w.LeafnoteApp.file(retainedId)).text`, `(await w.LeafnoteApp.file(retainedSource.id)).text`, `Buffer.from`, `Ink.hits`, `Ink.imagePlacement`, `Ink.widthAt`, `JSON.parse`, `JSON.stringify`, `Number`, `Object.defineProperty`, `Object.keys`, `PDFLib.PDFDocument.create`, `PDFLib.PDFDocument.load`, `PDFLib.degrees`, `PDFLib.rgb`, `Search.lines`, `Search.norm`, `Search.search`, `Search.signature`, `[ ...w.document.querySelectorAll(".document-page-preview"), ] .find`, `[ ...w.document.querySelectorAll(".document-page-preview"), ] .find((el) => el.dataset.page === "2")`, `["H", "HB", "1B", "2B"].entries`, `[...$("#navigatorpages").querySelectorAll("[data-page-action]")].every`, `[...actionHeader.querySelectorAll("button")] .find`, `[...actionHeader.querySelectorAll("button")] .find((el) => el.textContent === "Move to position") .o`, `[...actionHeader.querySelectorAll("button")] .find((el) => el.textContent === "Move up") .onclick`, `[...orderExport.window.document.querySelectorAll("section")] .map`, `[...orderExport.window.document.querySelectorAll("section")] .map((section) => section.textContent) `, `[...w.document.querySelectorAll("#notes .note")].find`, `[...w.document.querySelectorAll(".document-page-preview")] .find`, `[...w.document.querySelectorAll(".document-page-preview")] .find((el) => el.dataset.page === "0") .q`, `[...w.document.querySelectorAll(".maintenance-row")].find`, `[...w.document.querySelectorAll(".page-actions-panel button")].find`, `[...w.document.querySelectorAll("[data-page-action='add']")] .map`, `[...w.document.querySelectorAll("[data-page-action='add']")] .map((el) => el.getAttribute("aria-labe`, `actionHeader.querySelector`, `actionHeader.querySelectorAll`, `again.dom.window.close`, `again.evaluate`, `again.w.LeafnoteApp.file`, `again.w.LeafnoteApp.open`, `again.w.LeafnoteApp.pageIndex`, `again.w.document .querySelector`, `again.w.document .querySelector("#viewlist") .getAttribute`, `again.w.document .querySelector(".app") .classList.contains`, `again.w.document.querySelector`, `app.dom.window.close`, `app.lib.getDocument`, `backup.notes.find`, `blocked.dom.window.close`, `blocked.w.document .querySelector`, `blocked.w.document .querySelector("#loading") .textContent.includes`, `boardCard?.querySelector`, `c.cloneNode`, `c.ondblclick`, `c.onpointercancel`, `c.onpointerdown`, `c.onpointermove`, `c.onpointerup`, `c.querySelector`, `c.querySelector("[data-board]").textContent.includes`, `c.querySelector("text").getAttribute`, `c.querySelectorAll`, `cardContext.drawImage`, `cardContext.getImageData`, `cardSurface.getContext`, `check`, `chosen.click`, `console.log`, `context.getImageData`, `db.close`, `doc.addPage`, `doc.save`, `ev`, `event`, `exportedDoc.getPage`, `exportedDoc.loadingTask.destroy`, `field.onblur`, `field.oninput`, `field.onkeydown`, `field.setSelectionRange`, `field.value.includes`, `formattedSpans[0].getAttribute`, `formattedSpans[1].getAttribute`, `granted.dom.window.close`, `granted.evaluate`, `granted.w.LeafnoteApp.sync.supported`, `incoming.notes.find`, `incoming.notes.push`, `insertedPDF.getPageCount`, `latestSync.data.notes.map`, `makeApp`, `mixedExport.window.close`, `mixedExport.window.document.body.textContent.includes`, `mixedExport.window.document.querySelectorAll`, `mixedMatch.some`, `mixedPDFExport.getPageCount`, `native.createCanvas`, `native.loadImage`, `navDown.onclick`, `navUp.onclick`, `new w.XMLSerializer().serializeToString`, `nodeField.onblur`, `nodeField.oninput`, `oldPageButton.click`, `orderExport.window.close`, `orderExport.window.document.querySelectorAll`, `orderedPDFExport .getPages`, `orderedPDFExport .getPages() .map`, `orderedPDFExport .getPages() .map((p) => p.getRotation().angle) .join`, `output.getPages`, `p.drawRectangle`, `p.drawText`, `p.getViewport`, `p.render`, `p.setCropBox`, `p.setRotation`, `pdfCard?.querySelector`, `pdfOrderSource.pdf.pages.forEach`, `penButton.click`, `penButton.getAttribute`, `pencilSamples.every`, `pencilSamples.push`, `plainExport.window.close`, `plainExport.window.document.querySelector`, `plainExport.window.document.querySelectorAll`, `point`, `purgeRow.querySelector`, `purgeRow.querySelector(".danger").onclick`, `rawOrder .getPages`, `rawOrder .getPages() .map`, `rawOrder .getPages() .map((p) => p.getRotation().angle) .join`, `retainedBytes.text`, `saved.notes.find`, `scrollFrame.onpointerdown`, `splitCard.click`, `structuredClone`, `surface.getContext`, `syncEvents.some`, `transcript.dispatchEvent`, `transcript.setRangeText`, `transcript.setSelectionRange`, `transcript.value.indexOf`, `typeButton.click`, `typeButton.dispatchEvent`, `typeButton.focus`, `until`, `visibilitySVG.setAttribute`, `w.LeafBoard.finish`, `w.LeafLibrary.close`, `w.LeafLibrary.open`, `w.LeafnoteApp.deletePage`, `w.LeafnoteApp.file`, `w.LeafnoteApp.finish`, `w.LeafnoteApp.goToPage`, `w.LeafnoteApp.maintenance.restoreRevision`, `w.LeafnoteApp.maintenance.trashNote`, `w.LeafnoteApp.maintenance.usage`, `w.LeafnoteApp.movePage`, `w.LeafnoteApp.open`, `w.LeafnoteApp.page`, `w.LeafnoteApp.page().texts.some`, `w.LeafnoteApp.pageIndex`, `w.LeafnoteApp.sync.apply`, `w.LeafnoteApp.sync.busy`, `w.LeafnoteApp.sync.read`, `w.dispatchEvent`, `w.document.activeElement?.blur`, `w.document.addEventListener`, `w.document.body.dispatchEvent`, `w.document.dispatchEvent`, `w.document.querySelector`, `w.document.querySelectorAll`, `w.localStorage.getItem`
 - Assigned/updated targets: `$("#color").value`, `$("#inkoptions").hidden`, `$("#inktranscript").value`, `$("#inputmode").value`, `$("#notemenu").open`, `$("#pagepaper").value`, `$("#pencilgrade").value`, `$("#recognitionlanguage").value`, `$("#recognitionreview").hidden`, `$("#search").value`, `$("#searchkind").value`, `$("#textcolor").value`, `$("#textsize").value`, `$("#textspacing").value`, `$("#toolsettings").open`, `$("#width").value`, `$("#writingkind").value`, `actionHeader`, `actionHeader.querySelector("input").value`, `arrival.id`, `arrival.title`, `createPointer.preventDefault`, `editPointer.preventDefault`, `exported`, `field`, `field.value`, `i`, `nodeField`, `nodeField.value`, `pdfInsertSource.star`, `pdfOrderSource.star`, `purgeSource.star`, `raw.files`, `raw.version`, `rawOrder`, `transcript.value`, `visibleGlyphs`, `w.Worker`, `w.__ocrDelay`, `w.__ocrError`, `w.__ocrResponse`, `w.confirm`, `w.innerWidth`
 - Return expressions: (none)
 
-### $ — line 414
+### $ — line 415
 
 Select the first DOM element matching a CSS selector.
 
-- Source: [`test/app.integration.cjs:414`](../test/app.integration.cjs#L414)
+- Source: [`test/app.integration.cjs:415`](../test/app.integration.cjs#L415)
 - Parameters: `s`; async: false
 - Direct calls: `w.document.querySelector`
 - Assigned/updated targets: (none)
 - Return expressions: `w.document.querySelector(s)`
 
-### <anonymous callback> — line 421
+### <anonymous callback> — line 422
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:421`](../test/app.integration.cjs#L421)
+- Source: [`test/app.integration.cjs:422`](../test/app.integration.cjs#L422)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`
 - Assigned/updated targets: (none)
 - Return expressions: `$("#notes .note-thumbnail svg")`
 
-### <anonymous callback> — line 484
+### <anonymous callback> — line 456
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:484`](../test/app.integration.cjs#L484)
+- Source: [`test/app.integration.cjs:456`](../test/app.integration.cjs#L456)
+- Parameters: `(none)`; async: false
+- Direct calls: `$`
+- Assigned/updated targets: (none)
+- Return expressions: `$("#modelsdialog").open`
+
+### <anonymous callback> — line 510
+
+Provide the callback passed to until.
+
+- Source: [`test/app.integration.cjs:510`](../test/app.integration.cjs#L510)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`, `$(".canvas-row").classList.contains`
 - Assigned/updated targets: (none)
 - Return expressions: `$(".canvas-row").classList.contains("review-open")`
 
-### <anonymous callback> — line 494
+### <anonymous callback> — line 520
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:494`](../test/app.integration.cjs#L494)
+- Source: [`test/app.integration.cjs:520`](../test/app.integration.cjs#L520)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`, `$(".canvas-row").classList.contains`
 - Assigned/updated targets: (none)
 - Return expressions: `!$(".canvas-row").classList.contains("review-open")`
 
-### <anonymous callback> — line 556
+### <anonymous callback> — line 582
 
 Provide the callback passed to pencilSamples.every.
 
-- Source: [`test/app.integration.cjs:556`](../test/app.integration.cjs#L556)
+- Source: [`test/app.integration.cjs:582`](../test/app.integration.cjs#L582)
 - Parameters: `stroke, i`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `stroke.brush === "pencil" && stroke.grade === ["H", "HB", "1B", "2B"][i]`
 
-### preventDefault — line 660
+### preventDefault — line 686
 
 Implement the preventDefault callback in this object.
 
-- Source: [`test/app.integration.cjs:660`](../test/app.integration.cjs#L660)
+- Source: [`test/app.integration.cjs:686`](../test/app.integration.cjs#L686)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: (none)
 
-### stopPropagation — line 662
+### stopPropagation — line 688
 
 Implement the stopPropagation callback in this object.
 
-- Source: [`test/app.integration.cjs:662`](../test/app.integration.cjs#L662)
+- Source: [`test/app.integration.cjs:688`](../test/app.integration.cjs#L688)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: (none)
 
-### <anonymous callback> — line 710
+### <anonymous callback> — line 736
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:710`](../test/app.integration.cjs#L710)
+- Source: [`test/app.integration.cjs:736`](../test/app.integration.cjs#L736)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`, `ev`
 - Assigned/updated targets: (none)
 - Return expressions: `ev("current") === plainId && !!$("#searchoverlay")`
 
-### point — line 811
+### point — line 837
 
 Convert a pointer event to the original canvas coordinates.
 
-- Source: [`test/app.integration.cjs:811`](../test/app.integration.cjs#L811)
+- Source: [`test/app.integration.cjs:837`](../test/app.integration.cjs#L837)
 - Parameters: `id, x, y`; async: false
 - Direct calls: `c.getBoundingClientRect`, `event`
 - Assigned/updated targets: (none)
 - Return expressions: `event( w, id, r.left + (x / v.width) * r.width, r.top + (y / v.height) * r.height, "mouse", )`
 
-### <anonymous callback> — line 866
+### <anonymous callback> — line 892
 
 Handle the callback assigned to editPointer.preventDefault.
 
-- Source: [`test/app.integration.cjs:866`](../test/app.integration.cjs#L866)
+- Source: [`test/app.integration.cjs:892`](../test/app.integration.cjs#L892)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: `defaultPrevented`
 - Return expressions: (none)
 
-### <anonymous callback> — line 909
+### <anonymous callback> — line 935
 
 Handle the callback assigned to createPointer.preventDefault.
 
-- Source: [`test/app.integration.cjs:909`](../test/app.integration.cjs#L909)
+- Source: [`test/app.integration.cjs:935`](../test/app.integration.cjs#L935)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: `creationPrevented`
 - Return expressions: (none)
 
-### getCoalescedEvents — line 1071
+### getCoalescedEvents — line 1097
 
 Implement the getCoalescedEvents callback in this object.
 
-- Source: [`test/app.integration.cjs:1071`](../test/app.integration.cjs#L1071)
+- Source: [`test/app.integration.cjs:1097`](../test/app.integration.cjs#L1097)
 - Parameters: `(none)`; async: false
 - Direct calls: `event`
 - Assigned/updated targets: (none)
 - Return expressions: `[ event(w, 7, 30, 40, "pen", { pressure: 0.2 }), event(w, 7, 40, 50, "pen", { pressure: 0.8 }), ]`
 
-### <anonymous callback> — line 1117
+### <anonymous callback> — line 1143
 
 Evaluate an inline callback in test/app.integration.cjs; its direct operations are listed below.
 
-- Source: [`test/app.integration.cjs:1117`](../test/app.integration.cjs#L1117)
+- Source: [`test/app.integration.cjs:1143`](../test/app.integration.cjs#L1143)
 - Parameters: `resolve, reject`; async: false
 - Direct calls: `indexedDB.open`
 - Assigned/updated targets: `r.onerror`, `r.onsuccess`
 - Return expressions: (none)
 
-### <anonymous callback> — line 1119
+### <anonymous callback> — line 1145
 
 Handle the callback assigned to r.onsuccess.
 
-- Source: [`test/app.integration.cjs:1119`](../test/app.integration.cjs#L1119)
+- Source: [`test/app.integration.cjs:1145`](../test/app.integration.cjs#L1145)
 - Parameters: `(none)`; async: false
 - Direct calls: `resolve`
 - Assigned/updated targets: (none)
 - Return expressions: `resolve(r.result)`
 
-### <anonymous callback> — line 1122
+### <anonymous callback> — line 1148
 
 Evaluate an inline callback in test/app.integration.cjs; its direct operations are listed below.
 
-- Source: [`test/app.integration.cjs:1122`](../test/app.integration.cjs#L1122)
+- Source: [`test/app.integration.cjs:1148`](../test/app.integration.cjs#L1148)
 - Parameters: `resolve`; async: false
 - Direct calls: `db.transaction`, `db.transaction("state").objectStore`, `db.transaction("state").objectStore("state").get`
 - Assigned/updated targets: `r.onsuccess`
 - Return expressions: (none)
 
-### <anonymous callback> — line 1124
+### <anonymous callback> — line 1150
 
 Handle the callback assigned to r.onsuccess.
 
-- Source: [`test/app.integration.cjs:1124`](../test/app.integration.cjs#L1124)
+- Source: [`test/app.integration.cjs:1150`](../test/app.integration.cjs#L1150)
 - Parameters: `(none)`; async: false
 - Direct calls: `resolve`
 - Assigned/updated targets: (none)
 - Return expressions: `resolve(r.result)`
 
-### <anonymous callback> — line 1127
+### <anonymous callback> — line 1153
 
 Provide the callback passed to saved.notes.find.
 
-- Source: [`test/app.integration.cjs:1127`](../test/app.integration.cjs#L1127)
+- Source: [`test/app.integration.cjs:1153`](../test/app.integration.cjs#L1153)
 - Parameters: `n`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `n.id === "legacy-note"`
 
-### <anonymous callback> — line 1197
+### <anonymous callback> — line 1223
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1197`](../test/app.integration.cjs#L1197)
+- Source: [`test/app.integration.cjs:1223`](../test/app.integration.cjs#L1223)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`, `$("#pdfstatus").textContent.includes`
 - Assigned/updated targets: (none)
 - Return expressions: `$("#pdfstatus").textContent.includes("Saved locally")`
 
-### <anonymous callback> — line 1252
+### <anonymous callback> — line 1278
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1252`](../test/app.integration.cjs#L1252)
+- Source: [`test/app.integration.cjs:1278`](../test/app.integration.cjs#L1278)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`, `$("#pdfstatus").textContent.includes`
 - Assigned/updated targets: (none)
 - Return expressions: `$("#pdfstatus").textContent.includes("Saved locally")`
 
-### <anonymous callback> — line 1262
+### <anonymous callback> — line 1288
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1262`](../test/app.integration.cjs#L1262)
+- Source: [`test/app.integration.cjs:1288`](../test/app.integration.cjs#L1288)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`, `$("#pdfstatus").textContent.includes`
 - Assigned/updated targets: (none)
 - Return expressions: `$("#pdfstatus").textContent.includes("Saved locally")`
 
-### <anonymous callback> — line 1277
+### <anonymous callback> — line 1303
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1277`](../test/app.integration.cjs#L1277)
+- Source: [`test/app.integration.cjs:1303`](../test/app.integration.cjs#L1303)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`, `$("#pdfstatus").textContent.includes`
 - Assigned/updated targets: (none)
 - Return expressions: `$("#pdfstatus").textContent.includes("Saved locally")`
 
-### <anonymous callback> — line 1373
+### <anonymous callback> — line 1399
 
 Provide the callback passed to backup.notes.find.
 
-- Source: [`test/app.integration.cjs:1373`](../test/app.integration.cjs#L1373)
+- Source: [`test/app.integration.cjs:1399`](../test/app.integration.cjs#L1399)
 - Parameters: `n`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `n.pdf`
 
-### <anonymous callback> — line 1384
+### <anonymous callback> — line 1410
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1384`](../test/app.integration.cjs#L1384)
+- Source: [`test/app.integration.cjs:1410`](../test/app.integration.cjs#L1410)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`
 - Assigned/updated targets: (none)
 - Return expressions: `$("#modal").open`
 
-### <anonymous callback> — line 1406
+### <anonymous callback> — line 1432
 
 Evaluate an inline callback in test/app.integration.cjs; its direct operations are listed below.
 
-- Source: [`test/app.integration.cjs:1406`](../test/app.integration.cjs#L1406)
+- Source: [`test/app.integration.cjs:1432`](../test/app.integration.cjs#L1432)
 - Parameters: `m`; async: false
 - Direct calls: `setTimeout`
 - Assigned/updated targets: `w.__ocrJobs`, `w.__ocrLanguage`
 - Return expressions: (none)
 
-### <anonymous callback> — line 1410
+### <anonymous callback> — line 1436
 
 Provide the callback passed to setTimeout.
 
-- Source: [`test/app.integration.cjs:1410`](../test/app.integration.cjs#L1410)
+- Source: [`test/app.integration.cjs:1436`](../test/app.integration.cjs#L1436)
 - Parameters: `(none)`; async: false
 - Direct calls: `this.onmessage`
 - Assigned/updated targets: (none)
 - Return expressions: `this.onmessage({ data: w.__ocrError ? { type: "error", id: m.id, error: w.__ocrError } : { type: "result", id: m.id, ...w.__ocrResponse }, })`
 
-### <anonymous callback> — line 1419
+### <anonymous callback> — line 1445
 
 Evaluate an inline callback in test/app.integration.cjs; its direct operations are listed below.
 
-- Source: [`test/app.integration.cjs:1419`](../test/app.integration.cjs#L1419)
+- Source: [`test/app.integration.cjs:1445`](../test/app.integration.cjs#L1445)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: (none)
 
-### <anonymous callback> — line 1446
+### <anonymous callback> — line 1472
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1446`](../test/app.integration.cjs#L1446)
+- Source: [`test/app.integration.cjs:1472`](../test/app.integration.cjs#L1472)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`
 - Assigned/updated targets: (none)
 - Return expressions: `!!$('#notes [data-result-id="' + handId + '"]')`
 
-### <anonymous callback> — line 1450
+### <anonymous callback> — line 1476
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1450`](../test/app.integration.cjs#L1450)
+- Source: [`test/app.integration.cjs:1476`](../test/app.integration.cjs#L1476)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`
 - Assigned/updated targets: (none)
 - Return expressions: `$("#indexnotes").textContent === "Index all notes"`
 
-### <anonymous callback> — line 1584
+### <anonymous callback> — line 1610
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1584`](../test/app.integration.cjs#L1584)
+- Source: [`test/app.integration.cjs:1610`](../test/app.integration.cjs#L1610)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `(w.__ocrJobs || 0) > jobsBefore`
 
-### <anonymous callback> — line 1627
+### <anonymous callback> — line 1653
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1627`](../test/app.integration.cjs#L1627)
+- Source: [`test/app.integration.cjs:1653`](../test/app.integration.cjs#L1653)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`
 - Assigned/updated targets: (none)
 - Return expressions: `!$('#modelcards [data-use-model="mr"]').disabled`
 
-### <anonymous callback> — line 1659
+### <anonymous callback> — line 1685
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1659`](../test/app.integration.cjs#L1659)
+- Source: [`test/app.integration.cjs:1685`](../test/app.integration.cjs#L1685)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`
 - Assigned/updated targets: (none)
 - Return expressions: `$('#modelcards [data-use-model="mr"]').disabled`
 
-### <anonymous callback> — line 1716
+### <anonymous callback> — line 1742
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1716`](../test/app.integration.cjs#L1716)
+- Source: [`test/app.integration.cjs:1742`](../test/app.integration.cjs#L1742)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`
 - Assigned/updated targets: (none)
 - Return expressions: `$("#notes .note-thumbnail canvas")`
 
-### <anonymous callback> — line 1720
+### <anonymous callback> — line 1746
 
 Provide the callback passed to [...w.document.querySelectorAll("#notes .note")].find.
 
-- Source: [`test/app.integration.cjs:1720`](../test/app.integration.cjs#L1720)
+- Source: [`test/app.integration.cjs:1746`](../test/app.integration.cjs#L1746)
 - Parameters: `el`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `el.dataset.id === pdfId`
 
-### <anonymous callback> — line 1728
+### <anonymous callback> — line 1754
 
 Provide the callback passed to [...w.document.querySelectorAll("#notes .note")].find.
 
-- Source: [`test/app.integration.cjs:1728`](../test/app.integration.cjs#L1728)
+- Source: [`test/app.integration.cjs:1754`](../test/app.integration.cjs#L1754)
 - Parameters: `el`; async: false
 - Direct calls: `JSON.stringify`, `ev`
 - Assigned/updated targets: (none)
 - Return expressions: `ev( "data.notes.find(n=>n.id===" + JSON.stringify(el.dataset.id) + ")?.board", )`
 
-### <anonymous callback> — line 1774
+### <anonymous callback> — line 1800
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1774`](../test/app.integration.cjs#L1774)
+- Source: [`test/app.integration.cjs:1800`](../test/app.integration.cjs#L1800)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`
 - Assigned/updated targets: (none)
 - Return expressions: `$("#modal").open`
 
-### <anonymous callback> — line 1829
+### <anonymous callback> — line 1858
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1829`](../test/app.integration.cjs#L1829)
+- Source: [`test/app.integration.cjs:1858`](../test/app.integration.cjs#L1858)
 - Parameters: `(none)`; async: false
 - Direct calls: `$`
 - Assigned/updated targets: (none)
 - Return expressions: `$("#dashboardcontent").textContent !== "Measuring…"`
 
-### <anonymous callback> — line 1850
+### <anonymous callback> — line 1879
 
 Provide the callback passed to [...w.document.querySelectorAll(".maintenance-row")].find.
 
-- Source: [`test/app.integration.cjs:1850`](../test/app.integration.cjs#L1850)
+- Source: [`test/app.integration.cjs:1879`](../test/app.integration.cjs#L1879)
 - Parameters: `row`; async: false
 - Direct calls: `row.textContent.includes`
 - Assigned/updated targets: (none)
 - Return expressions: `row.textContent.includes("restored revision")`
 
-### <anonymous callback> — line 1852
+### <anonymous callback> — line 1881
 
 Handle the callback assigned to w.confirm.
 
-- Source: [`test/app.integration.cjs:1852`](../test/app.integration.cjs#L1852)
+- Source: [`test/app.integration.cjs:1881`](../test/app.integration.cjs#L1881)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `false`
 
-### <anonymous callback> — line 1858
+### <anonymous callback> — line 1887
 
 Handle the callback assigned to w.confirm.
 
-- Source: [`test/app.integration.cjs:1858`](../test/app.integration.cjs#L1858)
+- Source: [`test/app.integration.cjs:1887`](../test/app.integration.cjs#L1887)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `true`
 
-### <anonymous callback> — line 1911
+### <anonymous callback> — line 1950
+
+Provide the callback passed to [...$("#navigatorpages").querySelectorAll("[data-page-action]")].every.
+
+- Source: [`test/app.integration.cjs:1950`](../test/app.integration.cjs#L1950)
+- Parameters: `b`; async: false
+- Direct calls: `b.getAttribute`, `b.querySelector`
+- Assigned/updated targets: (none)
+- Return expressions: `b.getAttribute("aria-label") && b.querySelector("svg")`
+
+### <anonymous callback> — line 1960
+
+Handle the callback assigned to w.confirm.
+
+- Source: [`test/app.integration.cjs:1960`](../test/app.integration.cjs#L1960)
+- Parameters: `(none)`; async: false
+- Direct calls: (none)
+- Assigned/updated targets: (none)
+- Return expressions: `false`
+
+### <anonymous callback> — line 1968
+
+Handle the callback assigned to w.confirm.
+
+- Source: [`test/app.integration.cjs:1968`](../test/app.integration.cjs#L1968)
+- Parameters: `(none)`; async: false
+- Direct calls: (none)
+- Assigned/updated targets: (none)
+- Return expressions: `true`
+
+### <anonymous callback> — line 2003
 
 Provide the callback passed to mixedMatch.some.
 
-- Source: [`test/app.integration.cjs:1911`](../test/app.integration.cjs#L1911)
+- Source: [`test/app.integration.cjs:2003`](../test/app.integration.cjs#L2003)
 - Parameters: `r`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `r.id === mixedId && r.page === 2`
 
-### <anonymous callback> — line 1917
+### <anonymous callback> — line 2009
 
 Provide the callback passed to [ ...w.document.querySelectorAll(".document-page-preview"), ] .find.
 
-- Source: [`test/app.integration.cjs:1917`](../test/app.integration.cjs#L1917)
+- Source: [`test/app.integration.cjs:2009`](../test/app.integration.cjs#L2009)
 - Parameters: `el`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `el.dataset.page === "2"`
 
-### <anonymous callback> — line 1921
+### <anonymous callback> — line 2013
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1921`](../test/app.integration.cjs#L1921)
+- Source: [`test/app.integration.cjs:2013`](../test/app.integration.cjs#L2013)
 - Parameters: `(none)`; async: false
 - Direct calls: `w.LeafnoteApp.pageIndex`
 - Assigned/updated targets: (none)
 - Return expressions: `w.LeafnoteApp.pageIndex() === 2`
 
-### <anonymous callback> — line 1926
+### <anonymous callback> — line 2018
 
 Provide the callback passed to w.LeafnoteApp.page().texts.some.
 
-- Source: [`test/app.integration.cjs:1926`](../test/app.integration.cjs#L1926)
+- Source: [`test/app.integration.cjs:2018`](../test/app.integration.cjs#L2018)
 - Parameters: `t`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `t.text === "Grid page needle"`
 
-### <anonymous callback> — line 1930
+### <anonymous callback> — line 2022
 
 Provide the callback passed to [...w.document.querySelectorAll(".document-page-preview")] .find.
 
-- Source: [`test/app.integration.cjs:1930`](../test/app.integration.cjs#L1930)
+- Source: [`test/app.integration.cjs:2022`](../test/app.integration.cjs#L2022)
 - Parameters: `el`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `el.dataset.page === "0"`
 
-### stopPropagation — line 1938
+### stopPropagation — line 2030
 
 Implement the stopPropagation callback in this object.
 
-- Source: [`test/app.integration.cjs:1938`](../test/app.integration.cjs#L1938)
+- Source: [`test/app.integration.cjs:2030`](../test/app.integration.cjs#L2030)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: (none)
 
-### <anonymous callback> — line 1941
+### <anonymous callback> — line 2033
 
 Provide the callback passed to until.
 
-- Source: [`test/app.integration.cjs:1941`](../test/app.integration.cjs#L1941)
+- Source: [`test/app.integration.cjs:2033`](../test/app.integration.cjs#L2033)
 - Parameters: `(none)`; async: false
 - Direct calls: `ev`, `w.LeafnoteApp.pageIndex`
 - Assigned/updated targets: (none)
 - Return expressions: `w.LeafnoteApp.pageIndex() === 0 && ev("note().strokes.length") > 0`
 
-### <anonymous callback> — line 2030
+### <anonymous callback> — line 2125
 
-Provide the callback passed to [...w.document.querySelectorAll(".insert-page-inline")] .map.
+Provide the callback passed to [...w.document.querySelectorAll("[data-page-action='add']")] .map.
 
-- Source: [`test/app.integration.cjs:2030`](../test/app.integration.cjs#L2030)
+- Source: [`test/app.integration.cjs:2125`](../test/app.integration.cjs#L2125)
 - Parameters: `el`; async: false
-- Direct calls: (none)
+- Direct calls: `el.getAttribute`
 - Assigned/updated targets: (none)
-- Return expressions: `el.textContent`
+- Return expressions: `el.getAttribute("aria-label")`
 
-### <anonymous callback> — line 2053
+### <anonymous callback> — line 2147
 
 Provide the callback passed to [...actionHeader.querySelectorAll("button")] .find.
 
-- Source: [`test/app.integration.cjs:2053`](../test/app.integration.cjs#L2053)
+- Source: [`test/app.integration.cjs:2147`](../test/app.integration.cjs#L2147)
 - Parameters: `el`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `el.textContent === "Move to position"`
 
-### <anonymous callback> — line 2075
+### <anonymous callback> — line 2169
 
 Provide the callback passed to [...actionHeader.querySelectorAll("button")] .find.
 
-- Source: [`test/app.integration.cjs:2075`](../test/app.integration.cjs#L2075)
+- Source: [`test/app.integration.cjs:2169`](../test/app.integration.cjs#L2169)
 - Parameters: `el`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `el.textContent === "Move up"`
 
-### <anonymous callback> — line 2082
+### <anonymous callback> — line 2176
 
 Handle the callback assigned to w.confirm.
 
-- Source: [`test/app.integration.cjs:2082`](../test/app.integration.cjs#L2082)
+- Source: [`test/app.integration.cjs:2176`](../test/app.integration.cjs#L2176)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `false`
 
-### <anonymous callback> — line 2088
+### <anonymous callback> — line 2182
 
 Handle the callback assigned to w.confirm.
 
-- Source: [`test/app.integration.cjs:2088`](../test/app.integration.cjs#L2088)
+- Source: [`test/app.integration.cjs:2182`](../test/app.integration.cjs#L2182)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `true`
 
-### <anonymous callback> — line 2099
+### <anonymous callback> — line 2193
 
 Provide the callback passed to [...orderExport.window.document.querySelectorAll("section")] .map.
 
-- Source: [`test/app.integration.cjs:2099`](../test/app.integration.cjs#L2099)
+- Source: [`test/app.integration.cjs:2193`](../test/app.integration.cjs#L2193)
 - Parameters: `section`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `section.textContent`
 
-### <anonymous callback> — line 2110
+### <anonymous callback> — line 2204
 
 Provide the callback passed to [...w.document.querySelectorAll(".page-actions-panel button")].find.
 
-- Source: [`test/app.integration.cjs:2110`](../test/app.integration.cjs#L2110)
+- Source: [`test/app.integration.cjs:2204`](../test/app.integration.cjs#L2204)
 - Parameters: `el`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `el.textContent === "Delete page 1"`
 
-### <anonymous callback> — line 2116
+### <anonymous callback> — line 2210
 
 Provide the callback passed to pdfOrderSource.pdf.pages.forEach.
 
-- Source: [`test/app.integration.cjs:2116`](../test/app.integration.cjs#L2116)
+- Source: [`test/app.integration.cjs:2210`](../test/app.integration.cjs#L2210)
 - Parameters: `pg, i`; async: false
 - Direct calls: `pg.texts.push`
 - Assigned/updated targets: (none)
 - Return expressions: `pg.texts.push({ x: 30, y: 35, size: 16, width: 350, lineHeight: 1.5, font: "monospace", color: "#264c3d", text: "Order label " + i, })`
 
-### <anonymous callback> — line 2141
+### <anonymous callback> — line 2235
 
 Provide the callback passed to rawOrder .getPages() .map.
 
-- Source: [`test/app.integration.cjs:2141`](../test/app.integration.cjs#L2141)
+- Source: [`test/app.integration.cjs:2235`](../test/app.integration.cjs#L2235)
 - Parameters: `p`; async: false
 - Direct calls: `p.getRotation`
 - Assigned/updated targets: (none)
 - Return expressions: `p.getRotation().angle`
 
-### <anonymous callback> — line 2148
+### <anonymous callback> — line 2242
 
 Handle the callback assigned to w.confirm.
 
-- Source: [`test/app.integration.cjs:2148`](../test/app.integration.cjs#L2148)
+- Source: [`test/app.integration.cjs:2242`](../test/app.integration.cjs#L2242)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `false`
 
-### <anonymous callback> — line 2154
+### <anonymous callback> — line 2248
 
 Handle the callback assigned to w.confirm.
 
-- Source: [`test/app.integration.cjs:2154`](../test/app.integration.cjs#L2154)
+- Source: [`test/app.integration.cjs:2248`](../test/app.integration.cjs#L2248)
 - Parameters: `(none)`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `true`
 
-### <anonymous callback> — line 2162
+### <anonymous callback> — line 2256
 
 Provide the callback passed to rawOrder .getPages() .map.
 
-- Source: [`test/app.integration.cjs:2162`](../test/app.integration.cjs#L2162)
+- Source: [`test/app.integration.cjs:2256`](../test/app.integration.cjs#L2256)
 - Parameters: `p`; async: false
 - Direct calls: `p.getRotation`
 - Assigned/updated targets: (none)
 - Return expressions: `p.getRotation().angle`
 
-### <anonymous callback> — line 2176
+### <anonymous callback> — line 2270
 
 Provide the callback passed to orderedPDFExport .getPages() .map.
 
-- Source: [`test/app.integration.cjs:2176`](../test/app.integration.cjs#L2176)
+- Source: [`test/app.integration.cjs:2270`](../test/app.integration.cjs#L2270)
 - Parameters: `p`; async: false
 - Direct calls: `p.getRotation`
 - Assigned/updated targets: (none)
 - Return expressions: `p.getRotation().angle`
 
-### <anonymous callback> — line 2191
+### <anonymous callback> — line 2285
 
 Handle the "leafnote-local-saved" event registered by w.document.addEventListener.
 
-- Source: [`test/app.integration.cjs:2191`](../test/app.integration.cjs#L2191)
+- Source: [`test/app.integration.cjs:2285`](../test/app.integration.cjs#L2285)
 - Parameters: `e`; async: false
 - Direct calls: `syncEvents.push`
 - Assigned/updated targets: (none)
 - Return expressions: `syncEvents.push(e.detail)`
 
-### <anonymous callback> — line 2196
+### <anonymous callback> — line 2290
 
 Provide the callback passed to incoming.notes.find.
 
-- Source: [`test/app.integration.cjs:2196`](../test/app.integration.cjs#L2196)
+- Source: [`test/app.integration.cjs:2290`](../test/app.integration.cjs#L2290)
 - Parameters: `n`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `!n.pdf && !n.board`
 
-### <anonymous callback> — line 2213
+### <anonymous callback> — line 2307
 
 Provide the callback passed to latestSync.data.notes.map.
 
-- Source: [`test/app.integration.cjs:2213`](../test/app.integration.cjs#L2213)
+- Source: [`test/app.integration.cjs:2307`](../test/app.integration.cjs#L2307)
 - Parameters: `n`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `n.id`
 
-### <anonymous callback> — line 2232
+### <anonymous callback> — line 2326
 
 Provide the callback passed to syncEvents.some.
 
-- Source: [`test/app.integration.cjs:2232`](../test/app.integration.cjs#L2232)
+- Source: [`test/app.integration.cjs:2326`](../test/app.integration.cjs#L2326)
 - Parameters: `e`; async: false
 - Direct calls: (none)
 - Assigned/updated targets: (none)
 - Return expressions: `e.remote`
 
-### request — line 2430
+### request — line 2524
 
 Convert an IndexedDB request to a promise.
 
-- Source: [`test/app.integration.cjs:2430`](../test/app.integration.cjs#L2430)
+- Source: [`test/app.integration.cjs:2524`](../test/app.integration.cjs#L2524)
 - Parameters: `name, options, callback`; async: true
 - Direct calls: `callback`
 - Assigned/updated targets: (none)
 - Return expressions: `callback(null)`
 
-### request — line 2449
+### request — line 2543
 
 Convert an IndexedDB request to a promise.
 
-- Source: [`test/app.integration.cjs:2449`](../test/app.integration.cjs#L2449)
+- Source: [`test/app.integration.cjs:2543`](../test/app.integration.cjs#L2543)
 - Parameters: `name, options, callback`; async: true
 - Direct calls: `callback`
 - Assigned/updated targets: (none)
 - Return expressions: `callback({ name })`
 
-### <anonymous callback> — line 2469
+### <anonymous callback> — line 2563
 
 Provide the callback passed to main() .then.
 
-- Source: [`test/app.integration.cjs:2469`](../test/app.integration.cjs#L2469)
+- Source: [`test/app.integration.cjs:2563`](../test/app.integration.cjs#L2563)
 - Parameters: `(none)`; async: false
 - Direct calls: `process.exit`
 - Assigned/updated targets: (none)
 - Return expressions: `process.exit(0)`
 
-### <anonymous callback> — line 2470
+### <anonymous callback> — line 2564
 
 Provide the callback passed to main() .then(() => process.exit(0)) .catch.
 
-- Source: [`test/app.integration.cjs:2470`](../test/app.integration.cjs#L2470)
+- Source: [`test/app.integration.cjs:2564`](../test/app.integration.cjs#L2564)
 - Parameters: `e`; async: false
 - Direct calls: `console.error`, `process.exit`
 - Assigned/updated targets: (none)

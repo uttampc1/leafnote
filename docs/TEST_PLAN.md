@@ -1,4 +1,4 @@
-﻿# Leafnote v1.4.1 — step-by-step acceptance test plan
+﻿# Leafnote v1.5.0 — step-by-step acceptance test plan
 
 Run sections in order using disposable test content. The automated checks shipped with this release do not replace Linux deployment or physical-device testing. Direct editable `.txt` import is deferred; paste text into a Type box instead. Audio/transcription and AI study tools are outside this release.
 
@@ -23,9 +23,9 @@ Follow BUNDLE_DEPLOYMENT.md for the full commands and replace example addresses 
 
 | ID  | Step                                                                                          | Expected result                                                         | Result |
 | --- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------ |
-| S01 | Run the supplied SHA-256 check, clone the bundle, verify it, and switch to tag v1.4.1.        | Checksum OK; complete bundle; correct tag.                              |        |
+| S01 | Run the supplied SHA-256 check, clone the bundle, verify it, and switch to tag v1.5.0.        | Checksum OK; complete bundle; correct tag.                              |        |
 | S02 | Configure `.env` and run `sh scripts/configure-sync.sh` with a dedicated empty server folder. | Chosen folder recorded; private connection code created.                |        |
-| S03 | Run `docker compose config --quiet`, then `docker compose build --pull`.                      | Configuration validates; both v1.4.1 images build.                      |        |
+| S03 | Run `docker compose config --quiet`, then `docker compose build --pull`.                      | Configuration validates; both v1.5.0 images build.                      |        |
 | S04 | Run `docker compose up -d --no-build --wait` and `docker compose ps`.                         | Frontend and sync are healthy; only frontend HTTPS is published.        |        |
 | S05 | Export the CA, trust it on each client, and open the exact HTTPS URL.                         | No certificate warning; app opens on every client.                      |        |
 | S06 | Open Dashboard before pairing; try an incorrect sync code, then the correct code.             | Unpaired state is clear; wrong code fails; correct opt-in enables sync. |        |
@@ -41,7 +41,7 @@ Run on the primary device first; repeat basic create/edit/reopen on every other 
 | N03 | Draw a few marks, navigate to another note, and return; reload.              | Title, notebook, and ink persist without a Save action.                                                                      |        |
 | N04 | Star/unstar the note and open Favorites.                                     | Membership and count update correctly.                                                                                       |        |
 | N05 | Change sorting and filter by notebook. Open a thumbnail and return to Notes. | Results and previews match; current note remains editable.                                                                   |        |
-| N06 | Open Library actions → Dashboard, then close it.                             | Single library Dashboard entry; dialog opens/closes without losing work.                                                     |        |
+| N06 | Open Library → Settings → Dashboard, then close it.                          | Single library Dashboard entry; dialog opens/closes without losing work.                                                     |        |
 
 ## 3. Typed text and writing tools
 
@@ -56,7 +56,7 @@ Run on the primary device first; repeat basic create/edit/reopen on every other 
 
 ## 4. Physical stylus and finger input
 
-Run **every row on each intended device/browser**, recording a separate result per device. DEVICE_TESTING.md explains controls and the basic palm guard. Open the sliders/settings control beside the writing tools to find Draw with.
+Run **every row on each intended device/browser**, recording a separate result per device. DEVICE_TESTING.md explains controls and the basic palm guard. Open the Pencil/Pen popup to find Draw with.
 
 | ID  | Step                                                                                                | Expected result                                                                                    | Result by device |
 | --- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------- |
@@ -70,15 +70,15 @@ Run **every row on each intended device/browser**, recording a separate result p
 
 ## 5. Multiple pages and paper styles
 
-| ID  | Step                                                                      | Expected result                                                               | Result |
-| --- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------ |
-| P01 | In QA-Paper, create pages with visible labels A, B, C and distinct marks. | New pages default to Lined; Add labels show the correct page numbers.         |        |
-| P02 | Give A Plain paper, B Grid, C Dotted. Navigate/scroll among them.         | Each page retains its own style; switching pages preserves content.           |        |
-| P03 | Select C, then click Add page after page 1 under A. Label new page X.     | Order becomes A, X, B, C; X is selected and Lined.                            |        |
-| P04 | Use Page actions to move C to position 1, then move it down/up.           | Content, handwriting language, and style travel together; numbering updates.  |        |
-| P05 | Delete X, first canceling, then confirming.                               | Cancel leaves pages untouched; confirmation removes only X.                   |        |
-| P06 | Edit an earlier page, Undo a mark, switch notes, then return and reload.  | Undo affects that page; order/content/style and remembered selection persist. |        |
-| P07 | On a separate one-page test note, inspect Delete page.                    | Last-page deletion is disabled; whole-note removal is through Trash.          |        |
+| ID  | Step                                                                      | Expected result                                                                             | Result |
+| --- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------ |
+| P01 | In QA-Paper, create pages with visible labels A, B, C and distinct marks. | New pages default to Lined; Pages thumbnails and icon labels show the correct page numbers. |        |
+| P02 | Give A Plain paper, B Grid, C Dotted. Navigate/scroll among them.         | Each page retains its own style; switching pages preserves content.                         |        |
+| P03 | Select C, open Pages, then tap + under A’s thumbnail. Label new page X.   | Order becomes A, X, B, C; X is selected and Lined.                                          |        |
+| P04 | Use page icon controls to move C to position 1, then move it down/up.     | Content, handwriting language, and style travel together; numbering updates.                |        |
+| P05 | Delete X, first canceling, then confirming.                               | Cancel leaves pages untouched; confirmation removes only X.                                 |        |
+| P06 | Edit an earlier page, Undo a mark, switch notes, then return and reload.  | Undo affects that page; order/content/style and remembered selection persist.               |        |
+| P07 | On a separate one-page test note, inspect Delete page.                    | Last-page deletion is disabled; whole-note removal is through Trash.                        |        |
 
 ## 6. PDF import, markup, and export
 
@@ -109,7 +109,7 @@ Recognition is probabilistic. Record the actual recognized text and errors; a fa
 | --- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | ------ |
 | F01 | Search a unique note title, typed phrase, and BOARD-ALPHA using All content.                                 | Matching notes/board appear under Search results; opening finds the content.                 |        |
 | F02 | Search PDF-ALPHA and use PDF text filter.                                                                    | Selectable PDF text is found; filter excludes unrelated content.                             |        |
-| F03 | Open Search tools → Language models; install English and Marathi while connected.                            | Download/progress completes; installed state is shown.                                       |        |
+| F03 | Open Library → Settings → Language models without searching; install English and Marathi.                    | Download/progress completes; installed state is shown.                                       |        |
 | F04 | Write `test`, `uttam`, and `उत्तम` by pen; assign appropriate recognition language and run Index all notes.  | Index completes or gives an actionable error; record actual output/accuracy for each word.   |        |
 | F05 | Open Review handwriting; inspect output. Remove unwanted characters, save, then search the corrected phrase. | Corrections persist and become searchable; ink remains unchanged.                            |        |
 | F06 | Repeat searches with Typed text & ideas, Handwriting, and PDF text filters.                                  | Each searches its content category; switching back to All content restores combined matches. |        |
@@ -154,7 +154,7 @@ Pair A and B to the same server/code using separate browser profiles. Wait for s
 
 | ID  | Step                                                                                                  | Expected result                                                                                                 | Result |
 | --- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------ |
-| M01 | Open Library actions → Dashboard → Overview before/after importing a PDF.                             | Logical content total changes; browser estimate is labeled separately.                                          |        |
+| M01 | Open Library → Settings → Dashboard → Overview before/after importing a PDF.                          | Logical content total changes; browser estimate is labeled separately.                                          |        |
 | M02 | Inspect location while paired and unpaired.                                                           | Paired server reports folder/usage; unpaired client shows unconfigured server.                                  |        |
 | M03 | Trash a test note on A, inspect Trash on B, restore it.                                               | Note leaves active library, synchronizes to Trash, and restores with content intact.                            |        |
 | M04 | Trash it again; cancel Delete permanently, then confirm.                                              | Cancel retains it; confirmation removes current note/PDF record. Older Git revisions/backups may retain copies. |        |
@@ -164,12 +164,12 @@ Pair A and B to the same server/code using separate browser profiles. Wait for s
 
 ## 13. Restart and update smoke test
 
-| ID  | Step                                                                              | Expected result                                                                                                                     | Result |
-| --- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| U01 | Run `docker compose restart`; wait for healthy services and reopen clients.       | Server notes/history and certificate trust persist.                                                                                 |        |
-| U02 | Rebuild/recreate the same source with `docker compose up -d --build --wait`.      | Data remains; frontend/API use matching image versions.                                                                             |        |
-| U03 | If app reports a waiting update, choose More → Update app with a saved test edit. | Edit is saved before reload; app still opens notes. If no update is offered, mark N/A; this does not prove a cross-version upgrade. |        |
-| U04 | Inspect `docker compose logs --tail=100 leafnote sync`; export a final backup.    | No unexplained repeated server errors; recoverable copy retained.                                                                   |        |
+| ID  | Step                                                                                            | Expected result                                                                                                                     | Result |
+| --- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| U01 | Run `docker compose restart`; wait for healthy services and reopen clients.                     | Server notes/history and certificate trust persist.                                                                                 |        |
+| U02 | Rebuild/recreate the same source with `docker compose up -d --build --wait`.                    | Data remains; frontend/API use matching image versions.                                                                             |        |
+| U03 | If app reports a waiting update, choose Library → Settings → Update app with a saved test edit. | Edit is saved before reload; app still opens notes. If no update is offered, mark N/A; this does not prove a cross-version upgrade. |        |
+| U04 | Inspect `docker compose logs --tail=100 leafnote sync`; export a final backup.                  | No unexplained repeated server errors; recoverable copy retained.                                                                   |        |
 
 ## Completion and issue record
 

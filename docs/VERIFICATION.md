@@ -1,10 +1,10 @@
 # Verification record
 
-Prepared on November 25, 2026. The execution machine is Windows with Node.js 22.16.0. Docker Engine, Podman, and an installed WSL distribution are unavailable here.
+Updated for v1.5.0 on November 30, 2026. The execution machine is Windows with Node.js 22.16.0. Docker Engine, Podman, and an installed WSL distribution are unavailable here.
 
 ## Passed
 
-- **235 application integration checks**, using the real maintained scripts, fake IndexedDB, native canvas adapters, real PDF.js/PDF-Lib import/export, and a fake OCR worker for scheduling/review tests. Includes note migration, Pencil grades, pressure samples, erasing, undo/redo, formatting, boards/connectors, PDF alignment, backups, search, and correction race guards.
+- **246 application integration checks**, using the real maintained scripts, fake IndexedDB, native canvas adapters, real PDF.js/PDF-Lib import/export, and a fake OCR worker for scheduling/review tests. Includes note migration, Pencil grades, pressure samples, erasing, undo/redo, formatting, boards/connectors, PDF alignment, backups, search, and correction race guards.
 - **47 Node tests**, including 10 PWA/package checks: manifest/icons, cached offline navigation and query-versioned scripts, model/cache isolation, update-save gating, install-prompt/manual-install controls, pinned file sizes/digests for both recognition models, local English runtime aliases, and development-server MIME/traversal behavior.
 - **4 thumbnail preview tests**, plus integrated UI checks, cover default Grid view, the remembered List option, opening a card, real PDF thumbnails with annotations, board connections, safe text rendering, and non-mutating previews. Live browser visual verification is unavailable in this environment.
 - The generated function catalogue is checked against every first-party JavaScript function and callback. Source is formatted, with inline descriptions for named helpers and a complete generated function reference.
@@ -40,3 +40,9 @@ Use an address assigned to your Linux server, trust its public CA on the client,
 The current review also verifies mixed ordinary/PDF page insertion, paper choices, page-scoped undo, continuous-page activation, multi-page export and reload, logical storage measurement, authenticated Linux folder/byte reporting, and permanent deletion across stale offline clients. Three Linux folder-helper tests use real file copies with a mocked Docker CLI, including rollback. See REVIEW_CHECKLIST.md for hands-on deployment checks, and DEVICE_TESTING.md for stylus/touch checks.
 
 The page-order follow-up checks per-page insertion independent of the selected page, ordinary/PDF reordering and confirmed deletion, annotation-to-original alignment, first-page metadata promotion, export order, last-page protection, locally remembered page selection, and Lined defaults. Two-client HTTP synchronization and retained Git history cover reordered/removed ordinary pages.
+
+## v1.5.0 navigation release
+
+The full integration suite covers the floating tools, header Pages control, lazy thumbnails, page-specific add/move/delete icons with boundaries and confirmation, removal of repeated add buttons, library-only Settings and direct Language models access. The HTTPS config includes the default TLS server name required by the user’s confirmed IP-address deployment fix. The user verified v1.4.1 Linux startup, trusted Firefox access, offline edit/reopen persistence, Marathi-model installation and corrected-text search, and reconnect-to-Git autosave. These findings do not establish v1.5.0 iPad performance; repeat the device checklist after upgrading.
+
+A v1.5.0 native-Caddy smoke check used isolated certificate storage and loopback-only ports, with the shipped default_sni setting. HTTPS to an IP with no SNI returned 200 for the app, navigation script/style, and manifest with CA-chain/IP verification enabled. No trust-store installation was performed, and the temporary Caddy process was stopped. This is not a Linux Docker or LAN test.
