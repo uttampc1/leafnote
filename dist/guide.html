@@ -3,206 +3,167 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Getting started · Leafnote</title>
+    <title>Leafnote — Getting started</title>
     <style>
       body {
-        margin: 0;
-        background: #fafbf8;
-        color: #293a2c;
         font:
-          16px/1.75 system-ui,
+          16px/1.7 system-ui,
           sans-serif;
+        color: #263e30;
+        max-width: 760px;
+        margin: 40px auto;
+        padding: 0 22px;
+        background: #fff;
       }
-      main {
-        max-width: 700px;
-        margin: 32px auto;
-        padding: 24px;
-      }
-      header {
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-        font-size: 14px;
-        border-bottom: 1px solid #dde5d6;
-        padding-bottom: 20px;
-        color: #708168;
-      }
-      a {
-        color: #315e3d;
-      }
-      h1 {
-        font-size: 36px;
-        letter-spacing: -1px;
-        margin-bottom: 4px;
+      h1,
+      h2 {
+        line-height: 1.3;
       }
       h2 {
-        font-size: 22px;
-        margin-top: 36px;
-        line-height: 1.4;
+        margin-top: 32px;
+        font-weight: 500;
       }
-      p {
-        margin: 12px 0;
+      a {
+        color: #285f43;
       }
       li {
-        padding-left: 4px;
-        margin: 7px 0;
+        margin: 8px 0;
       }
-      ol,
-      ul {
-        padding-left: 24px;
-      }
-      @media (max-width: 600px) {
-        main {
-          margin: 0;
-          padding: 22px;
-        }
-        h1 {
-          font-size: 30px;
-        }
-      }
-      @media print {
-        body {
-          background: white;
-        }
-        header {
-          display: none;
-        }
-        main {
-          margin: 0;
-          padding: 0;
-        }
+      nav {
+        margin-bottom: 24px;
       }
     </style>
   </head>
   <body>
-    <main>
-      <h2>Your notes at a glance</h2>
-      <p>
-        The app opens to large page thumbnails. Click one to write. Choose
-        <strong>Notes</strong> to return, or use <strong>Grid</strong> and
-        <strong>List</strong> to change the overview. Your choice is remembered
-        on this device. <strong>Library actions</strong> includes PDF import,
-        new boards, backups, and Dashboard.
-      </p>
-      <header>
-        <span>Getting started</span><a href="./">Open notebook</a>
-      </header>
-      <h1>Leafnote</h1>
-      <p>A notebook, a pencil, and room to think.</p>
-      <p>
-        Open <a href="./">Leafnote</a> in your browser. Your notes save
-        automatically as you work.
-      </p>
-      <h2>Your first page</h2>
-      <ol>
-        <li>Click <strong>Notes</strong>, then <strong>New note</strong>.</li>
-        <li>
-          Write on the blank paper with your mouse or stylus.
-          <strong>Pencil · HB</strong> is the starting choice.
-        </li>
-        <li>Click the name at the top to give your note a title.</li>
-      </ol>
-      <p>That's it. There is no Save button to remember.</p>
-      <h2>Choose your pencil</h2>
-      <p>
-        Click the <strong>Pencil</strong> icon to open its options. Choose a
-        color and a grade:
-      </p>
-      <ul>
-        <li><strong>H</strong> — a light, fine line.</li>
-        <li><strong>HB</strong> — an everyday pencil; the default.</li>
-        <li><strong>1B</strong> — a softer, heavier line.</li>
-        <li><strong>2B</strong> — a darker, bolder line.</li>
-      </ul>
-      <p>
-        These are digital pencil styles. Choose <strong>Pen</strong> in the same
-        popup for a solid ink line and Fine, Medium, or Thick strokes. Leafnote
-        remembers your writing-tool choice on this device.
-      </p>
-      <p>
-        Click the paper to close the popup and keep writing. Use
-        <strong>Eraser</strong> to remove a stroke, or <strong>Undo</strong> to
-        take back your last change. <strong>Highlighter</strong> adds a
-        translucent mark.
-      </p>
-      <h2>Prefer to type?</h2>
-      <p>
-        Click <strong>Type (T)</strong>, then click anywhere on the page and
-        start typing. Its popup lets you choose <strong>color</strong>,
-        <strong>text size</strong>, and <strong>line spacing</strong>.
-      </p>
-      <p>
-        Use Enter for a new line, spaces for spacing, and Tab to indent. To
-        change an existing text box, click into it, open Type, and choose its
-        formatting. Changes apply to that whole text box.
-      </p>
-      <h2>Find your notes</h2>
-      <p>
-        Click <strong>Notes</strong> to see your pages and search them. Click
-        the star beside a note's name to add it to <strong>Favorites</strong>.
-        Open <strong>Notebooks</strong> to organize your notes.
-      </p>
-      <p>
-        Handwriting search needs a recognition model. Under
-        <strong>Search tools → Language models</strong>, install English or
-        experimental Marathi. Use <strong>Review handwriting</strong> to check
-        the reading when needed.
-      </p>
-      <h2>Mark up a PDF or map an idea</h2>
-      <p>
-        Open <strong>••• → Import PDF</strong> to bring in a document. Write,
-        highlight, or type on its pages. Use <strong>••• → Export</strong> to
-        save your annotated copy.
-      </p>
-      <p>
-        Choose <strong>••• → New brainstorm board</strong> for a roomy canvas.
-        Add <strong>Idea cards</strong>, use <strong>Connect</strong> to join
-        them, and use <strong>Select</strong> to drag them around. Double-click
-        a card to edit its text.
-      </p>
-      <h2>Recover an earlier note</h2>
-      <p>
-        <strong>Move to Trash</strong> keeps a note retrievable. Open
-        <strong>••• → Dashboard → Trash</strong> to restore it, even offline.
-        <strong>Revision history</strong> shows server autosaves and can restore
-        a past version as a new note. Offline edits become a Git revision when
-        they next sync.
-      </p>
-      <h2>Keep your notebook safe</h2>
-      <p>
-        Notes always save on this device. Enable
-        <strong>••• → Server sync</strong> to keep a synchronized copy on your
-        Linux server. First connection asks permission and requires its private
-        connection code. Offline edits sync when this app reconnects; conflicts
-        are kept as copies.
-      </p>
-      <p>
-        For a copy you can keep, open
-        <strong>Notes → Library actions → Export backup</strong>. Import that
-        backup to restore your notebook later. Importing a backup replaces the
-        notes currently on that device.
-      </p>
-      <h2>Pages and paper</h2>
-      <p>
-        Use <strong>Add page after current</strong> while writing. Each page can
-        be Plain, Lined, Grid, or Dots. Scroll through pages and click one to
-        edit, or use Previous/Next. PDF guides overlay the original document.
-      </p>
-      <h2>Your Dashboard</h2>
-      <p>
-        <strong>Library actions ? Dashboard</strong> shows content sizes and
-        save locations. Trash offers Restore and confirmed Delete permanently.
-        Older Git revisions and backups can still retain deleted content.
-        Library actions is in the top library header.
-      </p>
-      <h2>Arrange your pages</h2>
-      <p>
-        New blank pages start Lined. Use each page’s numbered Add button or
-        <strong>Page actions</strong> to move it up, down, to a chosen position,
-        or delete it with confirmation. The selected page is remembered.
-        Existing pages keep their paper styles; older Git revisions/backups can
-        retain deleted pages.
-      </p>
-    </main>
+    <nav><a href="./">Back to Leafnote</a></nav>
+    <h1>Leafnote</h1>
+    <p>
+      A notebook, a pencil, and room to think. Notes save automatically as you
+      work.
+    </p>
+    <h2>Open a note</h2>
+    <p>
+      Choose <strong>Library</strong>, then open a note or select
+      <strong>New note</strong>. Click its name in the header to rename it. The
+      Library starts with large note thumbnails. Choose <strong>List</strong> to
+      keep notes beside the editor on a wide screen; <strong>Grid</strong> fills
+      the library view.
+    </p>
+    <h2>Write with the floating tools</h2>
+    <p>
+      The compact palette floats below the header. Choose
+      <strong>Pencil</strong>, <strong>Highlight</strong>,
+      <strong>Eraser</strong>, or <strong>Type</strong>. Undo and Redo are
+      beside them. Tap Pencil, Highlight, or Type again to close its options;
+      tapping the page also dismisses the popup.
+    </p>
+    <p>
+      Pencil starts at <strong>HB</strong>. Its popup offers H, HB, 1B, and 2B
+      grades and colors. Choose <strong>Pen</strong> in the same popup for solid
+      ink and Fine, Medium, or Thick lines. The pencil/pen icon shows the
+      selected ink color.
+    </p>
+    <p>
+      Pressure and <strong>Draw with</strong> are in the writing popup. Choose
+      <strong>Pen / mouse · fingers scroll</strong> for finger scrolling,
+      <strong>Pen / mouse / finger</strong> for finger drawing, or
+      <strong>Stylus only · fingers scroll</strong> for pen-only drawing.
+      Pressure depends on what the device/browser reports.
+    </p>
+    <h2>Type anywhere</h2>
+    <p>
+      Choose <strong>Type</strong>, click the paper, and type or paste plain
+      text. Use Enter, spaces, and Tab for your own layout. The Type popup
+      offers color, size, and line spacing. Formatting applies to the active
+      text box. Direct text-file import is not included yet.
+    </p>
+    <h2>Add and arrange pages</h2>
+    <p>
+      Open <strong>Pages</strong> in the header. Tap a thumbnail to edit that
+      page. Under each thumbnail:
+    </p>
+    <ul>
+      <li>
+        <strong>+</strong> adds a page immediately after that thumbnail's page.
+      </li>
+      <li>
+        <strong>Up/down arrows</strong> move that page through the document.
+      </li>
+      <li>
+        <strong>Trash</strong> deletes that page after confirmation. The last
+        page is protected.
+      </li>
+    </ul>
+    <p>
+      New notes/pages start Lined. Choose Plain, Lined, Grid, or Dots in Pages;
+      each page keeps its own style. Scroll through the paper or use the page
+      number and Previous/Next in Pages. Your selected page is remembered on
+      this device. PDF paper guides overlay the original document.
+    </p>
+    <h2>Search and recognize handwriting</h2>
+    <p>
+      Return to Library to search titles, typed text, idea cards, PDF text, and
+      recognized handwriting. Use the search filters when needed. Add a star to
+      include a note in Favorites; use Notebooks to group notes.
+    </p>
+    <p>
+      Install English or experimental Marathi under
+      <strong>Library → Settings → Language models</strong>. Model controls are
+      also available in Search tools. Install while connected, then use the
+      installed model offline. Choose <strong>Use for this page</strong> and
+      index handwriting. <strong>Review handwriting</strong> lets you correct
+      the search text without changing your ink. Recognition can make mistakes;
+      corrected text remains searchable.
+    </p>
+    <h2>PDFs and brainstorming</h2>
+    <p>
+      Choose <strong>Library actions → Import PDF</strong> or the note's More
+      menu. Write, highlight, or type on the imported document.
+      <strong>More → Export</strong> saves an annotated PDF.
+    </p>
+    <p>
+      Choose <strong>Library actions → New brainstorm board</strong>. Add Idea
+      cards, Connect them, and choose Select to drag them; connections follow.
+      Double-click a card to edit its text.
+    </p>
+    <h2>Settings and offline sync</h2>
+    <p>
+      <strong>Library → Settings</strong> contains Language models, Dashboard,
+      Server sync, app install/update, and help. Settings stays out of the
+      writing view.
+    </p>
+    <p>
+      Notes always save in this browser on this device. Opt in to
+      <strong>Server sync</strong> with your Linux server's private connection
+      code to keep a server copy. Finish edits and wait for sync before
+      switching devices. Offline edits save locally and synchronize when the app
+      is open online. Conflicting edits are kept as copies.
+    </p>
+    <p>
+      Wait for <strong>Offline notebook ready</strong> before testing offline.
+      An installed model stays separate from the offline app shell. When
+      offered, <strong>Settings → Update app</strong> saves edits before
+      activating the downloaded version. Browser installation controls vary by
+      device.
+    </p>
+    <h2>Back up and recover</h2>
+    <p>
+      Use <strong>Library → Library actions → Export backup</strong>. Importing
+      a backup replaces the destination notebook. A new host, port, browser
+      profile, or scheme has separate client storage; export before migrating.
+    </p>
+    <p>
+      <strong>Move to Trash</strong> retains a note. Open
+      <strong>Library → Settings → Dashboard → Trash</strong> to restore it or
+      confirm permanent deletion. Older Git revisions and backups can retain
+      deleted content. <strong>Revision history</strong> shows server autosaves;
+      <strong>Restore as new note</strong> recovers an older version without
+      replacing the current one.
+    </p>
+    <p>
+      Dashboard also shows content sizes, browser storage estimates, and the
+      paired server's folder/usage. Its location controls guide changing the
+      server address or Linux storage folder.
+    </p>
   </body>
 </html>

@@ -183,14 +183,6 @@
           nodes.push(article);
           if (n.pdf) pdfFrame(frame, n, i);
         }
-        if (!n.board) {
-          const add = button("Add page after page " + (i + 1), () => {
-            if (note() === n) return app.addPageAfter(i);
-          });
-          add.className = "insert-page-inline";
-          add.dataset.afterPage = String(i);
-          nodes.push(add);
-        }
       }
       workspace.replaceChildren(...nodes, ...(foot ? [foot] : []));
       if (scroll)
